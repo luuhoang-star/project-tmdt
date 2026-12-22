@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE Admin - Báo cáo</title>
+        <link rel="stylesheet" href="admin.css" />
+        <style>
+            .report-panel {
+                height: 390px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 16px;
+            }
+            .report-panel h2 {
+                margin: 0;
+            }
+            .report-tabs {
+                height: 40px;
+                display: flex;
+                align-items: flex-end;
+                gap: 22px;
+                border-bottom: 1px solid var(--line);
+                margin-bottom: 14px;
+            }
+            .report-tabs a {
+                height: 40px;
+                display: flex;
+                align-items: center;
+                border-bottom: 2px solid transparent;
+                font-size: 12px;
+            }
+            .report-tabs a.active {
+                border-bottom-color: #20242a;
+            }
+            .chart-area {
+                height: 300px;
+                display: flex;
+                align-items: flex-end;
+                gap: 16px;
+                padding: 28px 20px 36px 44px;
+                position: relative;
+                border-top: 1px solid #edf0f2;
+                border-left: 1px solid #edf0f2;
+            }
+            .bar {
+                flex: 1;
+                min-width: 8px;
+                border-radius: 4px 4px 0 0;
+                background: #aab6fa;
+            }
+            .bar:nth-child(1) {
+                height: 23%;
+            }
+            .bar:nth-child(2) {
+                height: 34%;
+            }
+            .bar:nth-child(3) {
+                height: 32%;
+            }
+            .bar:nth-child(4) {
+                height: 30%;
+            }
+            .bar:nth-child(5) {
+                height: 48%;
+            }
+            .bar:nth-child(6) {
+                height: 41%;
+            }
+            .bar:nth-child(7) {
+                height: 52%;
+            }
+            .bar:nth-child(8) {
+                height: 47%;
+            }
+            .bar:nth-child(9) {
+                height: 44%;
+            }
+            .bar:nth-child(10) {
+                height: 56%;
+            }
+            .bar:nth-child(11) {
+                height: 50%;
+            }
+            .bar:nth-child(12) {
+                height: 58%;
+            }
+            .bar:nth-child(13) {
+                height: 62%;
+            }
+            .bar:nth-child(14) {
+                height: 55%;
+            }
+            .bar:nth-child(15) {
+                height: 68%;
+            }
+            .bar:nth-child(16) {
+                height: 75%;
+            }
+            .bar:nth-child(17) {
+                height: 61%;
+            }
+            .bar:nth-child(18) {
+                height: 72%;
+            }
+            .bar:nth-child(19) {
+                height: 80%;
+            }
+            .bar:nth-child(20) {
+                height: 69%;
+            }
+            .bar:nth-child(21) {
+                height: 79%;
+            }
+            .bar:nth-child(22) {
+                height: 74%;
+            }
+            .bar:nth-child(23) {
+                height: 84%;
+            }
+            .bar:nth-child(24) {
+                height: 82%;
+            }
+            .bar:nth-child(25) {
+                height: 76%;
+            }
+            .bar:nth-child(26) {
+                height: 85%;
+            }
+            .bar:nth-child(27) {
+                height: 78%;
+            }
+            .bar:nth-child(28) {
+                height: 88%;
+            }
+            .bar:nth-child(29) {
+                height: 82%;
+            }
+            .bar:nth-child(30) {
+                height: 91%;
+            }
+            .ylabels {
+                position: absolute;
+                left: 12px;
+                top: 22px;
+                bottom: 30px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                color: #687180;
+                font-size: 9px;
+            }
+            .xlabels {
+                position: absolute;
+                left: 44px;
+                right: 20px;
+                bottom: 10px;
+                display: flex;
+                justify-content: space-between;
+                color: #687180;
+                font-size: 9px;
+            }
+        </style>
+    <link rel="stylesheet" href="admin-ux.css">`n</head>
+    <body>
+        <aside class="sidebar">
+            <div class="brand">
+                <a class="brand-name" href="../front-end/index.html"
+                    >MENSTYLE<sup>®</sup></a
+                ><span class="admin-badge">Admin</span>
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a
+                ><a href="orders.html"
+                    ><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span>Đơn hàng</span><span class="badge">12</span></a
+                ><a href="products.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5V3h8v2M8 12h8"></path></svg><span>Sản phẩm</span></a
+                ><a href="categories.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>Danh mục</span></a
+                ><a href="attributes.html"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg><span>Thuộc tính</span></a
+                ><a href="inventory.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"></path></svg><span>Tồn kho</span></a
+                ><a href="coupons.html"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM14 7v12"></path></svg><span>Khuyến mãi</span></a
+                ><a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6"></path></svg><span>Khách hàng</span></a
+                ><a href="reviews.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"></path></svg><span>Đánh giá</span></a
+                ><a class="active" href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Báo cáo</span></a
+                ><a href="staff.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg><span>Nhân viên</span></a
+                ><a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span>Cài đặt</span></a>
+            </nav>
+            <a class="sidebar-store" href="../front-end/index.html"
+                ><span>Xem cửa hàng</span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg></a
+            >
+        </aside>
+        <div class="main">
+            <header class="topbar">
+                <label class="search"
+                    ><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span
+                    ><input type="search" placeholder="Tìm kiếm (Ctrl + K)"
+                /></label>
+                <div class="top-actions">
+                    <div class="bell"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><span class="bell-dot"></span></div>
+                    <div class="profile-chip">
+                        <span class="avatar">tuong</span><span>Admin</span>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-head">
+                    <h1>Báo cáo</h1>
+                    <button class="filter-button">Thống này⌄</button>
+                </div>
+                <nav class="report-tabs">
+                    <a class="active" href="#">Doanh thu</a
+                    ><a href="#">Đơn hàng</a><a href="#">Sản phẩm</a
+                    ><a href="#">Khách hàng</a>
+                </nav>
+                <section class="report-panel">
+                    <h2 style="visibility: hidden">Báo cáo</h2>
+                    <div class="chart-area">
+                        <div class="ylabels">
+                            <span>10M</span><span>8M</span><span>6M</span
+                            ><span>4M</span><span>2M</span><span>0</span>
+                        </div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="xlabels">
+                            <span>01/05</span><span>05/05</span
+                            ><span>09/05</span><span>13/05</span
+                            ><span>17/05</span><span>21/05</span
+                            ><span>25/05</span><span>29/05</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    <script src="admin-ux.js"></script>`n</body>
+</html>

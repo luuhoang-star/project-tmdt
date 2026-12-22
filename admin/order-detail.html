@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE Admin - Chi tiết đơn hàng</title>
+        <link rel="stylesheet" href="admin.css" />
+        <style>
+            .back-link {
+                color: #687180;
+                font-size: 10px;
+                display: inline-block;
+                margin-bottom: 9px;
+            }
+            .detail-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+            }
+            .detail-head h1 {
+                margin: 0;
+                font-size: 20px;
+            }
+            .detail-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+                align-items: start;
+            }
+            .detail-panel {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 16px;
+            }
+            .detail-grid > div > .detail-panel {
+                margin-top: 0;
+            }
+            .detail-grid > div > .detail-panel + .detail-panel {
+                margin-top: 14px;
+            }
+            .detail-panel h2 {
+                margin: 0 0 14px;
+                font-size: 13px;
+            }
+            .detail-panel p {
+                margin: 7px 0;
+                color: #687180;
+                font-size: 11px;
+            }
+            .detail-panel p strong {
+                color: #20242a;
+            }
+            .product-row {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border-bottom: 1px solid #edf0f2;
+            }
+            .product-row:last-of-type {
+                border-bottom: 0;
+            }
+            .product-row .thumb {
+                width: 44px;
+                height: 44px;
+            }
+            .product-row div:nth-child(2) {
+                flex: 1;
+            }
+            .product-row strong {
+                display: block;
+                font-size: 11px;
+            }
+            .product-row span {
+                color: #687180;
+                font-size: 9px;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: flex-end;
+                gap: 70px;
+                margin: 8px 0;
+                color: #687180;
+                font-size: 10px;
+            }
+            .summary-row strong {
+                min-width: 70px;
+                text-align: right;
+                color: #20242a;
+            }
+            .total-row {
+                display: flex;
+                justify-content: flex-end;
+                gap: 70px;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid var(--line);
+            }
+            .total-row span {
+                color: #ef3f46;
+                font-size: 15px;
+                font-weight: 800;
+            }
+        </style>
+    <link rel="stylesheet" href="admin-ux.css">`n</head>
+    <body>
+        <aside class="sidebar">
+            <div class="brand">
+                <a class="brand-name" href="../front-end/index.html"
+                    >MENSTYLE<sup>®</sup></a
+                ><span class="admin-badge">Admin</span>
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a
+                ><a class="active" href="orders.html"
+                    ><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span>Đơn hàng</span><span class="badge">12</span></a
+                ><a href="products.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5V3h8v2M8 12h8"></path></svg><span>Sản phẩm</span></a
+                ><a href="categories.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>Danh mục</span></a
+                ><a href="attributes.html"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg><span>Thuộc tính</span></a
+                ><a href="inventory.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"></path></svg><span>Tồn kho</span></a
+                ><a href="coupons.html"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM14 7v12"></path></svg><span>Khuyến mãi</span></a
+                ><a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6"></path></svg><span>Khách hàng</span></a
+                ><a href="reviews.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"></path></svg><span>Đánh giá</span></a
+                ><a href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Báo cáo</span></a
+                ><a href="staff.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg><span>Nhân viên</span></a
+                ><a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span>Cài đặt</span></a>
+            </nav>
+            <a class="sidebar-store" href="../front-end/index.html"
+                ><span>Xem cửa hàng</span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg></a
+            >
+        </aside>
+        <div class="main">
+            <header class="topbar">
+                <label class="search"
+                    ><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span
+                    ><input type="search" placeholder="Tìm kiếm (Ctrl + K)"
+                /></label>
+                <div class="top-actions">
+                    <div class="bell"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><span class="bell-dot"></span></div>
+                    <div class="profile-chip">
+                        <span class="avatar">tuong</span><span>Admin</span>
+                    </div>
+                </div>
+            </header>
+            <main class="content">
+                <a class="back-link" href="orders.html">← Quay lại</a>
+                <div class="detail-head">
+                    <h1>Chi tiết đơn hàng #MS2405090</h1>
+                    <select class="filter-button">
+                        <option>Đang giao</option>
+                    </select>
+                </div>
+                <div class="detail-grid">
+                    <div>
+                        <section class="detail-panel">
+                            <h2>Thông tin đơn hàng</h2>
+                            <p>Mã đơn: <strong>#MS2405090</strong></p>
+                            <p>Ngày đặt: <strong>01/05/2024 10:24</strong></p>
+                            <p>Thanh toán: <strong>COD</strong></p>
+                            <p>
+                                Trạng thái:
+                                <strong style="color: #3478eb"
+                                    >Đang giao</strong
+                                >
+                            </p>
+                        </section>
+                        <section class="detail-panel" style="margin-top: 16px">
+                            <h2>Thông tin khách hàng</h2>
+                            <p><strong>Nguyễn Văn A</strong></p>
+                            <p>0987 654 321</p>
+                            <p>nguyenvana@gmail.com</p>
+                        </section>
+                        <section class="detail-panel" style="margin-top: 16px">
+                            <h2>Địa chỉ giao hàng</h2>
+                            <p>
+                                Số 12, đường Trần Phú, P. Hòa Khánh, Q. Liên
+                                Chiểu, TP. Đà Nẵng
+                            </p>
+                        </section>
+                    </div>
+                    <section class="detail-panel">
+                        <h2>Sản phẩm (2)</h2>
+                        <div class="product-row">
+                            <div class="thumb">img</div>
+                            <div>
+                                <strong>Áo thun basic cotton</strong
+                                ><span>Size: M | Màu: Đen</span>
+                            </div>
+                            <strong>199.000đ</strong><span>x1</span>
+                        </div>
+                        <div class="product-row">
+                            <div class="thumb">img</div>
+                            <div>
+                                <strong>Áo sơ mi oxford</strong
+                                ><span>Size: L | Màu: Trắng</span>
+                            </div>
+                            <strong>399.000đ</strong><span>x1</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tạm tính</span><strong>598.000đ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Giảm giá</span><strong>-50.000đ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span><strong>30.000đ</strong>
+                        </div>
+                        <div class="total-row">
+                            <strong>Tổng thanh toán</strong
+                            ><span>578.000đ</span>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    <script src="admin-ux.js"></script>`n</body>
+</html>

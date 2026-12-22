@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MENSTYLE Admin - Dashboard</title>
+        <style>
+            :root {
+                --navy: #111827;
+                --navy-2: #1f2937;
+                --line: #e5e7eb;
+                --ink: #20232a;
+                --muted: #687180;
+                --green: #16a06a;
+                --blue: #3b82f6;
+                --orange: #f59e0b;
+                --cyan: #18b7a0;
+                --red: #ef4444;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-width: 1100px;
+                color: var(--ink);
+                background: #fff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button,
+            input {
+                font: inherit;
+            }
+
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 250px;
+                display: flex;
+                flex-direction: column;
+                color: #dbe2ec;
+                background: var(--navy);
+            }
+            .brand {
+                height: 74px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 0 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .brand-name {
+                color: #fff;
+                font-size: 18px;
+                font-weight: 900;
+                letter-spacing: -1.2px;
+            }
+            .admin-badge {
+                height: 23px;
+                display: flex;
+                align-items: center;
+                padding: 0 8px;
+                border-radius: 4px;
+                color: #dbe2ec;
+                background: #263449;
+                font-size: 10px;
+                font-weight: 800;
+            }
+            .menu {
+                display: grid;
+                gap: 2px;
+                padding: 8px 0;
+            }
+            .menu a {
+                height: 42px;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                margin: 0 12px;
+                padding: 0 10px;
+                border-radius: 5px;
+                color: #dbe2ec;
+                font-size: 12px;
+            }
+            .menu a.active {
+                color: #fff;
+                background: #263449;
+            }
+            .menu a svg {
+                width: 16px;
+                height: 16px;
+                flex: 0 0 auto;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .menu .badge {
+                min-width: 25px;
+                height: 18px;
+                display: grid;
+                place-items: center;
+                margin-left: auto;
+                border-radius: 12px;
+                color: #fff;
+                background: #ef3f46;
+                font-size: 9px;
+                font-weight: 800;
+            }
+            .sidebar-store {
+                height: 76px;
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                margin-top: auto;
+                padding: 18px 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                color: #fff;
+                font-size: 12px;
+            }
+            .sidebar-store svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+
+            .main {
+                margin-left: 250px;
+                min-height: 100vh;
+            }
+            .topbar {
+                height: 58px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 24px;
+                border-bottom: 1px solid var(--line);
+                background: #fff;
+            }
+            .search {
+                width: 420px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 11px;
+                border: 1px solid #dde1e6;
+                border-radius: 5px;
+                color: #7b8491;
+            }
+            .search svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .search input {
+                width: 100%;
+                border: 0;
+                outline: none;
+                color: #687180;
+                background: transparent;
+                font-size: 12px;
+            }
+            .top-actions {
+                display: flex;
+                align-items: center;
+                gap: 17px;
+            }
+            .bell {
+                position: relative;
+                width: 24px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+            }
+            .bell svg {
+                width: 16px;
+                height: 16px;
+                fill: none;
+                stroke: #20242a;
+                stroke-width: 1.7;
+            }
+            .bell-dot {
+                position: absolute;
+                right: 2px;
+                top: 1px;
+                width: 7px;
+                height: 7px;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: #ef3f46;
+            }
+            .profile-chip {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .avatar {
+                width: 32px;
+                height: 32px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                color: #20242a;
+                background: #e8edf3;
+                font-size: 10px;
+                font-weight: 800;
+            }
+
+            .content {
+                padding: 22px 24px 40px;
+            }
+            .page-head {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+            .page-head h1 {
+                margin: 0 0 5px;
+                font-size: 22px;
+                letter-spacing: -0.6px;
+            }
+            .page-head p {
+                margin: 0;
+                color: #687180;
+                font-size: 12px;
+            }
+            .date-label {
+                margin-top: 8px;
+                color: #687180;
+                font-size: 10px;
+            }
+
+            .kpis {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+                margin-bottom: 20px;
+            }
+            .kpi {
+                height: 82px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 14px;
+            }
+            .kpi-icon {
+                width: 42px;
+                height: 42px;
+                display: grid;
+                place-items: center;
+                border-radius: 6px;
+            }
+            .kpi-icon svg {
+                width: 18px;
+                height: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+            }
+            .kpi:nth-child(1) .kpi-icon {
+                color: #18a584;
+                background: #e7f7f2;
+            }
+            .kpi:nth-child(2) .kpi-icon {
+                color: #3478eb;
+                background: #edf4ff;
+            }
+            .kpi:nth-child(3) .kpi-icon {
+                color: #6a55dd;
+                background: #f0edff;
+            }
+            .kpi:nth-child(4) .kpi-icon {
+                color: #a855f7;
+                background: #f6edff;
+            }
+            .kpi strong {
+                display: block;
+                margin-bottom: 3px;
+                font-size: 18px;
+                letter-spacing: -0.4px;
+            }
+            .kpi span {
+                display: block;
+                color: #687180;
+                font-size: 10px;
+            }
+            .kpi .growth {
+                margin-top: 4px;
+                color: #16a06a;
+                font-size: 10px;
+                font-weight: 800;
+            }
+
+            .charts {
+                display: grid;
+                grid-template-columns: 1.35fr 1fr;
+                gap: 14px;
+            }
+            .panel {
+                height: 340px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 16px;
+            }
+            .panel h2 {
+                margin: 0;
+                font-size: 14px;
+            }
+            .line-chart {
+                height: 270px;
+                margin-top: 12px;
+                position: relative;
+                padding: 10px 5px 28px 38px;
+            }
+            .y-labels {
+                position: absolute;
+                left: 0;
+                top: 12px;
+                bottom: 24px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                color: #687180;
+                font-size: 9px;
+            }
+            .plot {
+                height: 100%;
+                position: relative;
+                overflow: hidden;
+                background: repeating-linear-gradient(
+                    to bottom,
+                    #eef0f2 0,
+                    #eef0f2 1px,
+                    transparent 1px,
+                    transparent 58px
+                );
+            }
+            .plot svg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+            }
+            .x-labels {
+                position: absolute;
+                left: 38px;
+                right: 5px;
+                bottom: 3px;
+                display: flex;
+                justify-content: space-between;
+                color: #687180;
+                font-size: 9px;
+            }
+
+            .status-layout {
+                height: 275px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 28px;
+            }
+            .donut {
+                width: 150px;
+                height: 150px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                background: conic-gradient(
+                    #13b58a 0 62.2%,
+                    #a855f7 62.2% 66.5%,
+                    #f59e0b 66.5% 82.8%,
+                    #3478eb 82.8% 97.5%,
+                    #ef4444 97.5% 100%
+                );
+                position: relative;
+            }
+            .donut::after {
+                content: "";
+                position: absolute;
+                width: 104px;
+                height: 104px;
+                border-radius: 50%;
+                background: #fff;
+            }
+            .donut-center {
+                z-index: 2;
+                text-align: center;
+            }
+            .donut-center strong {
+                display: block;
+                font-size: 20px;
+            }
+            .donut-center span {
+                color: #687180;
+                font-size: 10px;
+            }
+            .legend {
+                width: 190px;
+                display: grid;
+                gap: 10px;
+            }
+            .legend-row {
+                display: grid;
+                grid-template-columns: 8px 1fr auto;
+                align-items: center;
+                gap: 7px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .legend-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+            }
+            .legend-row strong {
+                color: #20242a;
+            }
+
+            @media (max-width: 1200px) {
+                .sidebar {
+                    width: 220px;
+                }
+                .main {
+                    margin-left: 220px;
+                }
+                .kpis {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        </style>
+    <link rel="stylesheet" href="admin-ux.css">`n</head>
+    <body>
+        <aside class="sidebar">
+            <div class="brand">
+                <a class="brand-name" href="../front-end/index.html"
+                    >MENSTYLE<sup>®</sup></a
+                >
+                <span class="admin-badge">Admin</span>
+            </div>
+            <nav class="menu">
+                <a class="active" href="dashboard.html"
+                    ><svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect></svg
+                    ><span>Dashboard</span></a
+                >
+                <a href="orders.html"
+                    ><svg viewBox="0 0 24 24">
+                        <rect x="4" y="3" width="16" height="18" rx="1"></rect>
+                        <path d="M8 7h8M8 11h8M8 15h5"></path></svg
+                    ><span>Đơn hàng</span><span class="badge">12</span></a
+                >
+                <a href="products.html"
+                    ><svg viewBox="0 0 24 24">
+                        <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                        <path d="M8 5V3h8v2M8 12h8"></path></svg
+                    ><span>Sản phẩm</span></a
+                >
+                <a href="categories.html"
+                    ><svg viewBox="0 0 24 24">
+                        <circle cx="8" cy="8" r="3"></circle>
+                        <circle cx="16" cy="16" r="3"></circle>
+                        <path d="M11 11l2 2M5 16h6M13 8h6"></path></svg
+                    ><span>Danh mục</span></a
+                >
+                <a href="attributes.html"
+                    ><svg viewBox="0 0 24 24">
+                        <path
+                            d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"
+                        ></path></svg
+                    ><span>Thuộc tính</span></a
+                >
+                <a href="inventory.html"
+                    ><svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"
+                        ></path></svg
+                    ><span>Tồn kho</span></a
+                >
+                <a href="coupons.html"
+                    ><svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 7v12"
+                        ></path></svg
+                    ><span>Khuyến mãi</span></a
+                >
+                <a href="customers.html"
+                    ><svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"></circle>
+                        <path
+                            d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6M16 5c3 0 4 4 1 5M17 12c3 0 4 2 4 5"
+                        ></path></svg
+                    ><span>Khách hàng</span></a
+                >
+                <a href="reviews.html"
+                    ><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"
+                        ></path></svg
+                    ><span>Đánh giá</span></a
+                >
+                <a href="reports.html"
+                    ><svg viewBox="0 0 24 24">
+                        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg
+                    ><span>Báo cáo</span></a
+                >
+                <a href="staff.html"
+                    ><svg viewBox="0 0 24 24">
+                        <rect x="3" y="6" width="18" height="13" rx="2"></rect>
+                        <path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg
+                    ><span>Nhân viên</span></a
+                >
+                <a href="settings.html"
+                    ><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                        ></path></svg
+                    ><span>Cài đặt</span></a
+                >
+            </nav>
+            <a class="sidebar-store" href="../front-end/index.html"
+                ><span>Xem cửa hàng</span
+                ><svg viewBox="0 0 24 24">
+                    <path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg
+            ></a>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <label class="search"
+                    ><svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="6.5"></circle>
+                        <path d="m16 16 4 4"></path></svg
+                    ><input type="search" placeholder="Tìm kiếm (Ctrl + K)"
+                /></label>
+                <div class="top-actions">
+                    <div class="bell">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
+                            ></path></svg
+                        ><span class="bell-dot"></span>
+                    </div>
+                    <div class="profile-chip">
+                        <span class="avatar">tuong</span><span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-head">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Tổng quan hoạt động cửa hàng</p>
+                    </div>
+                    <div class="date-label">30 ngày gần nhất</div>
+                </div>
+
+                <section class="kpis">
+                    <article class="kpi">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                ></rect>
+                                <circle cx="15" cy="12" r="2"></circle>
+                                <path d="M7 9h5"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>142.580.000đ</strong><span>Doanh thu</span>
+                            <div class="growth">↑ 12.5%</div>
+                        </div>
+                    </article>
+                    <article class="kpi">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect
+                                    x="5"
+                                    y="3"
+                                    width="14"
+                                    height="18"
+                                    rx="1"
+                                ></rect>
+                                <path d="M9 7h6M9 11h6M9 15h4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>286</strong><span>Đơn hàng</span>
+                            <div class="growth">↑ 8.3%</div>
+                        </div>
+                    </article>
+                    <article class="kpi">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"></circle>
+                                <path
+                                    d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6M16 6c3 0 4 4 1 5M17 13c3 0 4 2 4 5"
+                                ></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>1.428</strong><span>Khách hàng</span>
+                            <div class="growth">↑ 14.7%</div>
+                        </div>
+                    </article>
+                    <article class="kpi">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M4 19V9l8-5 8 5v10M8 19v-5h8v5M8 9h8"
+                                ></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>324</strong><span>Sản phẩm</span>
+                            <div class="growth">↑ 2.1%</div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="charts">
+                    <article class="panel">
+                        <h2>Doanh thu theo ngày</h2>
+                        <div class="line-chart">
+                            <div class="y-labels">
+                                <span>10M</span><span>8M</span><span>6M</span
+                                ><span>4M</span><span>0</span>
+                            </div>
+                            <div class="plot">
+                                <svg
+                                    viewBox="0 0 600 230"
+                                    preserveAspectRatio="none"
+                                    aria-label="Biểu đồ doanh thu"
+                                >
+                                    <path
+                                        d="M15 185 L75 170 L135 145 L195 160 L255 125 L315 135 L375 110 L435 80 L495 95 L585 100"
+                                        fill="none"
+                                        stroke="#20242a"
+                                        stroke-width="2"
+                                    />
+                                </svg>
+                            </div>
+                            <div class="x-labels">
+                                <span>01/05</span><span>05/05</span
+                                ><span>09/05</span><span>13/05</span
+                                ><span>17/05</span><span>21/05</span
+                                ><span>26/05</span><span>29/05</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h2>Trạng thái đơn hàng</h2>
+                        <div class="status-layout">
+                            <div class="donut">
+                                <div class="donut-center">
+                                    <strong>286</strong><span>đơn hàng</span>
+                                </div>
+                            </div>
+                            <div class="legend">
+                                <div class="legend-row">
+                                    <span
+                                        class="legend-dot"
+                                        style="background: #6a55dd"
+                                    ></span
+                                    ><span>Chờ xác nhận</span
+                                    ><strong>12 (4.2%)</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span
+                                        class="legend-dot"
+                                        style="background: #f59e0b"
+                                    ></span
+                                    ><span>Đang xử lý</span
+                                    ><strong>36 (12.6%)</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span
+                                        class="legend-dot"
+                                        style="background: #3478eb"
+                                    ></span
+                                    ><span>Đang giao</span
+                                    ><strong>48 (16.8%)</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span
+                                        class="legend-dot"
+                                        style="background: #13b58a"
+                                    ></span
+                                    ><span>Hoàn thành</span
+                                    ><strong>178 (62.2%)</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span
+                                        class="legend-dot"
+                                        style="background: #ef4444"
+                                    ></span
+                                    ><span>Đã hủy</span
+                                    ><strong>12 (4.2%)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    <script src="admin-ux.js"></script>`n</body>
+</html>

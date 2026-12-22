@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MENSTYLE - Giỏ hàng</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --red: #ef3f46;
+                --line: #e5e7e9;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                background: #fff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button,
+            input {
+                font: inherit;
+            }
+            .container {
+                width: min(1120px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+                background: #fff;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+                position: relative;
+                top: -0.8em;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 18px;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                padding: 0;
+                background: transparent;
+                cursor: pointer;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
+
+            main {
+                flex: 1;
+            }
+            .cart-page {
+                padding: 12px 0 50px;
+            }
+            .cart-page h1 {
+                margin: 0 0 18px;
+                font-size: 22px;
+                letter-spacing: -0.5px;
+            }
+            .cart-page h1 span {
+                color: #687180;
+                font-size: 11px;
+                font-weight: 400;
+            }
+            .cart-layout {
+                display: grid;
+                grid-template-columns: 1fr 370px;
+                gap: 18px;
+                align-items: start;
+            }
+
+            .cart-list {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                overflow: hidden;
+            }
+            .cart-item {
+                min-height: 95px;
+                display: grid;
+                grid-template-columns: 24px 82px 1fr 180px 34px;
+                align-items: center;
+                gap: 8px;
+                padding: 10px;
+                border-bottom: 1px solid var(--line);
+            }
+            .cart-item:last-child {
+                border-bottom: 0;
+            }
+            .check {
+                width: 14px;
+                height: 14px;
+                margin: auto;
+                accent-color: #20242a;
+            }
+            .cart-image {
+                width: 60px;
+                height: 60px;
+                border-radius: 3px;
+                background: #e8eaec;
+                overflow: hidden;
+            }
+            .cart-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .item-name strong {
+                display: block;
+                margin-bottom: 5px;
+                font-size: 12px;
+            }
+            .item-name span {
+                color: #687180;
+                font-size: 10px;
+            }
+            .item-price {
+                margin-top: 7px;
+            }
+            .item-price strong {
+                color: #ef3038;
+                font-size: 12px;
+            }
+            .item-price del {
+                margin-left: 7px;
+                color: #9da2a8;
+                font-size: 9px;
+            }
+            .quantity-delete {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 14px;
+            }
+            .quantity {
+                height: 32px;
+                display: grid;
+                grid-template-columns: 28px 32px 28px;
+                align-items: center;
+                border: 1px solid var(--line);
+                border-radius: 4px;
+            }
+            .quantity button {
+                height: 100%;
+                border: 0;
+                background: #fff;
+                cursor: pointer;
+            }
+            .quantity span {
+                text-align: center;
+                font-size: 11px;
+            }
+            .delete {
+                width: 24px;
+                height: 24px;
+                border: 0;
+                background: transparent;
+                color: #687180;
+                cursor: pointer;
+            }
+            .delete svg {
+                width: 14px;
+                height: 14px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+
+            .summary {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 12px 14px 14px;
+            }
+            .summary h2 {
+                margin: 0 0 10px;
+                font-size: 12px;
+            }
+            .coupon {
+                display: grid;
+                grid-template-columns: 1fr 62px;
+                gap: 6px;
+                margin-bottom: 13px;
+            }
+            .coupon input {
+                min-width: 0;
+                height: 34px;
+                border: 1px solid #dfe2e5;
+                border-radius: 4px;
+                padding-inline: 10px;
+                outline: none;
+                font-size: 11px;
+            }
+            .coupon button {
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                font-size: 10px;
+                cursor: pointer;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin: 8px 0;
+                color: #687180;
+                font-size: 12px;
+            }
+            .summary-row.discount-red {
+                color: #ef3038;
+            }
+            .total {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 14px 0 10px;
+                padding-top: 10px;
+                border-top: 1px solid var(--line);
+            }
+            .total strong {
+                font-size: 14px;
+            }
+            .total span {
+                color: #ef3038;
+                font-size: 16px;
+                font-weight: 800;
+            }
+            .checkout {
+                width: 100%;
+                height: 38px;
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+            }
+            .continue {
+                display: inline-block;
+                margin-top: 12px;
+                color: #687180;
+                font-size: 11px;
+            }
+
+            .footer {
+                margin-top: auto;
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0 18px;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            .footer .logo {
+                margin-bottom: 8px;
+                color: #fff;
+                font-size: 16px;
+            }
+            .subscribe {
+                display: grid;
+                grid-template-columns: 1fr 38px;
+                margin-top: 8px;
+            }
+            .subscribe input {
+                min-width: 0;
+                height: 36px;
+                border: 0;
+                border-radius: 3px 0 0 3px;
+                padding-inline: 12px;
+                outline: none;
+            }
+            .subscribe button {
+                border: 0;
+                border-radius: 0 3px 3px 0;
+                background: #fff;
+                cursor: pointer;
+            }
+
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 150px 1fr 130px;
+                }
+                .cart-layout {
+                    grid-template-columns: 1fr 300px;
+                }
+                .cart-item {
+                    grid-template-columns: 24px 82px 1fr 150px 34px;
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .cart-layout {
+                    grid-template-columns: 1fr;
+                }
+                .cart-item {
+                    grid-template-columns: 24px 70px 1fr;
+                }
+                .quantity-delete {
+                    grid-column: 3;
+                    justify-content: flex-start;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css">`n</head>
+    <body>
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a href="about.html">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tìm kiếm"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tài khoản"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Giỏ hàng"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container cart-page">
+                <h1>Giỏ hàng của bạn <span>(2 sản phẩm)</span></h1>
+                <div class="cart-layout">
+                    <section class="cart-list" aria-label="Sản phẩm trong giỏ">
+                        <article class="cart-item">
+                            <input
+                                class="check"
+                                type="checkbox"
+                                checked
+                                aria-label="Chọn sản phẩm"
+                            />
+                            <div class="cart-image">
+                                <img
+                                    src="../public/images/menstyle/product-tshirt.jpg"
+                                    alt="Áo thun basic cotton"
+                                />
+                            </div>
+                            <div class="item-name">
+                                <strong>Áo thun basic cotton</strong
+                                ><span>Màu: Đen · Size: M</span>
+                                <div class="item-price">
+                                    <strong>199.000đ</strong><del>249.000đ</del>
+                                </div>
+                            </div>
+                            <div class="quantity-delete">
+                                <div class="quantity">
+                                    <button type="button">−</button
+                                    ><span>1</span
+                                    ><button type="button">+</button>
+                                </div>
+                                <button
+                                    class="delete"
+                                    type="button"
+                                    aria-label="Xóa"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                        ></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+                        <article class="cart-item">
+                            <input
+                                class="check"
+                                type="checkbox"
+                                checked
+                                aria-label="Chọn sản phẩm"
+                            />
+                            <div class="cart-image">
+                                <img
+                                    src="../public/images/menstyle/product-oxford.jpg"
+                                    alt="Áo sơ mi oxford"
+                                />
+                            </div>
+                            <div class="item-name">
+                                <strong>Áo sơ mi oxford</strong
+                                ><span>Màu: Trắng · Size: L</span>
+                                <div class="item-price">
+                                    <strong>399.000đ</strong>
+                                </div>
+                            </div>
+                            <div class="quantity-delete">
+                                <div class="quantity">
+                                    <button type="button">−</button
+                                    ><span>1</span
+                                    ><button type="button">+</button>
+                                </div>
+                                <button
+                                    class="delete"
+                                    type="button"
+                                    aria-label="Xóa"
+                                >
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                        ></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+                    </section>
+
+                    <aside class="summary">
+                        <h2>Mã giảm giá</h2>
+                        <form class="coupon" onsubmit="event.preventDefault()">
+                            <input
+                                type="text"
+                                placeholder="Nhập mã giảm giá"
+                                aria-label="Mã giảm giá"
+                            /><button type="submit">Áp dụng</button>
+                        </form>
+                        <div class="summary-row">
+                            <span>Tạm tính</span><strong>598.000đ</strong>
+                        </div>
+                        <div class="summary-row discount-red">
+                            <span>Giảm giá</span><strong>-50.000đ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span><strong>30.000đ</strong>
+                        </div>
+                        <div class="total">
+                            <strong>Tổng thanh toán</strong
+                            ><span>578.000đ</span>
+                        </div>
+                        <a
+                            class="checkout"
+                            href="checkout.html"
+                            style="
+                                display: grid;
+                                place-items: center;
+                                text-decoration: none;
+                            "
+                            >Tiến hành thanh toán →</a
+                        >
+                    </aside>
+                </div>
+                <a class="continue" href="#">← Tiếp tục mua sắm</a>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>
+                        Thương hiệu thời trang nam với phong cách tối giản, hiện
+                        đại<br />và chất lượng.
+                    </p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="#">Giới thiệu</a><a href="#">Liên hệ</a
+                    ><a href="#">Cửa hàng</a><a href="#">Liên hệ</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="#">Chính sách mua hàng</a
+                    ><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a>
+                </div>
+                <div>
+                    <h3>Đăng ký nhận tin</h3>
+                    <p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p>
+                    <form class="subscribe" onsubmit="event.preventDefault()">
+                        <input
+                            type="email"
+                            placeholder="Nhập email của bạn"
+                            aria-label="Email"
+                        /><button type="submit" aria-label="Đăng ký">→</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>`n</body>
+</html>

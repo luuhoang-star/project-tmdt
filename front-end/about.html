@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Về chúng tôi</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --line: #e1e4e7;
+                --red: #ef3f46;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            input,
+            textarea,
+            button {
+                font: inherit;
+            }
+            .container {
+                width: min(1120px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+                position: relative;
+                top: -0.8em;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                position: relative;
+            }
+            .nav a.active::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 12px;
+                height: 2px;
+                background: #20242a;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 18px;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                padding: 0;
+                background: transparent;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
+            main {
+                flex: 1;
+            }
+            .breadcrumb {
+                height: 38px;
+                display: flex;
+                align-items: center;
+                border-bottom: 1px solid #edf0f2;
+                color: #687180;
+                font-size: 10px;
+            }
+            .hero-about {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                padding: 18px 0;
+            }
+            .hero-copy {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .hero-copy small {
+                margin-bottom: 9px;
+                text-transform: uppercase;
+                font-size: 9px;
+                font-weight: 800;
+            }
+            .hero-copy h1 {
+                margin: 0 0 10px;
+                font-size: 30px;
+            }
+            .hero-copy p {
+                max-width: 470px;
+                margin: 0 0 14px;
+                color: #687180;
+                font-size: 11px;
+                line-height: 1.6;
+            }
+            .dark-button {
+                width: max-content;
+                height: 34px;
+                border: 0;
+                border-radius: 3px;
+                padding: 0 13px;
+                color: #fff;
+                background: #20242a;
+                font-size: 11px;
+                font-weight: 800;
+            }
+            .hero-image {
+                height: 260px;
+                border-radius: 5px;
+                background: #e8eaec;
+                overflow: hidden;
+            }
+            .hero-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .values {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                margin-bottom: 18px;
+            }
+            .value {
+                min-height: 105px;
+                padding: 18px;
+            }
+            .value-icon {
+                width: 22px;
+                height: 22px;
+                margin-bottom: 10px;
+            }
+            .value-icon svg {
+                width: 22px;
+                height: 22px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .value strong {
+                display: block;
+                margin-bottom: 6px;
+                font-size: 12px;
+            }
+            .value p {
+                margin: 0;
+                color: #687180;
+                font-size: 10px;
+                line-height: 1.5;
+            }
+            .stores-contact {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                margin-bottom: 38px;
+            }
+            .stores h2,
+            .contact h2 {
+                margin: 0 0 12px;
+                font-size: 16px;
+            }
+            .store {
+                min-height: 76px;
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 11px;
+                margin-bottom: 8px;
+            }
+            .store strong {
+                display: block;
+                margin-bottom: 5px;
+                font-size: 11px;
+            }
+            .store p {
+                margin: 0 0 4px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .contact {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 14px;
+            }
+            .contact label {
+                display: block;
+                margin: 8px 0 5px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .contact input,
+            .contact textarea {
+                width: 100%;
+                height: 38px;
+                border: 1px solid #dfe2e5;
+                border-radius: 4px;
+                padding: 8px 10px;
+                outline: none;
+                font-size: 11px;
+            }
+            .contact textarea {
+                height: 82px;
+                resize: none;
+            }
+            .contact button {
+                width: 100%;
+                height: 38px;
+                margin-top: 10px;
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                font-size: 11px;
+                font-weight: 800;
+            }
+            .footer {
+                margin-top: auto;
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0 18px;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            .footer .logo {
+                margin-bottom: 8px;
+                color: #fff;
+                font-size: 16px;
+            }
+            .subscribe {
+                display: grid;
+                grid-template-columns: 1fr 38px;
+                margin-top: 8px;
+            }
+            .subscribe input {
+                min-width: 0;
+                height: 36px;
+                border: 0;
+                border-radius: 3px 0 0 3px;
+                padding-inline: 12px;
+            }
+            .subscribe button {
+                border: 0;
+                border-radius: 0 3px 3px 0;
+                background: #fff;
+            }
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 150px 1fr 130px;
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .hero-about,
+                .stores-contact {
+                    grid-template-columns: 1fr;
+                }
+                .values {
+                    grid-template-columns: 1fr;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css">`n</head>
+    <body>
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a class="active" href="#">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <button class="icon-button">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg></button
+                    ><button class="icon-button">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path>
+                        </svg></button
+                    ><button class="icon-button">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div class="breadcrumb">Trang chủ / Về chúng tôi</div>
+                <section class="hero-about">
+                    <div class="hero-copy">
+                        <small>Câu chuyện thương hiệu</small>
+                        <h1>Tối giản để bền lâu</h1>
+                        <p>
+                            MENSTYLE ra đời với mục tiêu mang đến tủ đồ nam giản
+                            tính gọn, cắt giảm chi tiết thừa, đầu tư vào chất
+                            liệu cotton thoáng mát, đường may chắc chắn và phom
+                            dáng chuẩn cho vóc dáng người Việt.
+                        </p>
+                        <button class="dark-button">Xem sản phẩm →</button>
+                    </div>
+                    <div class="hero-image">
+                        <img
+                            src="../public/images/menstyle/hero-banner.jpg"
+                            alt="MENSTYLE"
+                        />
+                    </div>
+                </section>
+                <section class="values">
+                    <article class="value">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="7"></circle>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <strong>Chất liệu chọn lọc</strong>
+                        <p>
+                            Ưu tiên cotton 100%, vải Oxford và kaki co giãn nhẹ
+                            giúp thoáng khí và ngày dài.
+                        </p>
+                    </article>
+                    <article class="value">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M3 7h18v10H3zM7 7V4h10v3M8 12h8"
+                                ></path>
+                            </svg>
+                        </div>
+                        <strong>Chuẩn phom Việt</strong>
+                        <p>
+                            Form dáng vừa vặn, thoải mái, tinh chỉnh theo size
+                            thực tế.
+                        </p>
+                    </article>
+                    <article class="value">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 12a8 8 0 1 1-2.3-5.7M18 3v5h-5"
+                                ></path>
+                            </svg>
+                        </div>
+                        <strong>Đổi trả 7 ngày</strong>
+                        <p>
+                            Hỗ trợ đổi size miễn phí hoặc hoàn tiền trong 7
+                            ngày.
+                        </p>
+                    </article>
+                </section>
+                <section class="stores-contact">
+                    <div class="stores">
+                        <h2>Hệ thống cửa hàng</h2>
+                        <article class="store">
+                            <strong>MENSTYLE Quận 1 – TP. Hồ Chí Minh</strong>
+                            <p>123 Nguyễn Thái, Phường Bến Thành, Quận 1</p>
+                            <p>Mở cửa: 09:00 – 22:00 hàng ngày</p>
+                        </article>
+                        <article class="store">
+                            <strong>MENSTYLE Hoàn Kiếm – Hà Nội</strong>
+                            <p>45 Phố Huế, Quận Hoàn Kiếm, Hà Nội</p>
+                            <p>Mở cửa: 09:00 – 22:00 hàng ngày</p>
+                        </article>
+                        <article class="store">
+                            <strong>MENSTYLE Hải Châu – Đà Nẵng</strong>
+                            <p>210 Lê Duẩn, Quận Hải Châu, Đà Nẵng</p>
+                            <p>Mở cửa: 09:00 – 22:00 hàng ngày</p>
+                        </article>
+                    </div>
+                    <form class="contact" onsubmit="event.preventDefault()">
+                        <h2>Liên hệ với chúng tôi</h2>
+                        <label>Họ và tên</label
+                        ><input type="text" value="Nguyễn Văn A" /><label
+                            >Email hoặc số điện thoại</label
+                        ><input
+                            type="text"
+                            value="nguyenvana@gmail.com"
+                        /><label>Nội dung</label
+                        ><textarea
+                            placeholder="Bạn cần hỗ trợ về size, đơn hàng hay hợp tác..."
+                        ></textarea
+                        ><button type="submit">Gửi tin nhắn</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>
+                        Thương hiệu thời trang nam với phong cách tối giản, hiện
+                        đại<br />và chất lượng.
+                    </p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="#">Giới thiệu</a><a href="#">Liên hệ</a
+                    ><a href="#">Cửa hàng</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="#">Chính sách mua hàng</a
+                    ><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a>
+                </div>
+                <div>
+                    <h3>Đăng ký nhận tin</h3>
+                    <form class="subscribe" onsubmit="event.preventDefault()">
+                        <input
+                            type="email"
+                            placeholder="Nhập email của bạn"
+                        /><button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>`n</body>
+</html>

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MENSTYLE - Thanh toán</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --red: #ef3f46;
+                --line: #e5e7e9;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                background: #fff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button,
+            input,
+            select {
+                font: inherit;
+            }
+            .container {
+                width: min(1120px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+                background: #fff;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+                position: relative;
+                top: -0.8em;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 18px;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                padding: 0;
+                background: transparent;
+                cursor: pointer;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
+
+            main {
+                flex: 1;
+            }
+            .checkout-page {
+                padding: 18px 0 34px;
+            }
+            .breadcrumb {
+                color: #687180;
+                font-size: 11px;
+                margin-bottom: 12px;
+            }
+            .checkout-page h1 {
+                margin: 0 0 16px;
+                font-size: 22px;
+            }
+            .checkout-layout {
+                display: grid;
+                grid-template-columns: 1fr 350px;
+                gap: 18px;
+                align-items: start;
+            }
+
+            .panel {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                margin-bottom: 12px;
+                padding: 14px;
+            }
+            .panel h2 {
+                margin: 0 0 12px;
+                font-size: 16px;
+            }
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 12px;
+            }
+            .field {
+                min-width: 0;
+            }
+            .field.full {
+                grid-column: 1/-1;
+            }
+            .field label {
+                display: block;
+                margin-bottom: 5px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .field label sup {
+                color: #ef3038;
+            }
+            .field input,
+            .field select {
+                width: 100%;
+                height: 38px;
+                border: 1px solid #dfe2e5;
+                border-radius: 4px;
+                background: #fff;
+                padding-inline: 10px;
+                outline: none;
+                font-size: 12px;
+            }
+            .remember {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                margin-top: 12px;
+                color: #687180;
+                font-size: 11px;
+            }
+            .remember input {
+                width: 13px;
+                height: 13px;
+                accent-color: #20242a;
+            }
+            .option-row {
+                height: 42px;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                border: 1px solid #dfe2e5;
+                border-radius: 4px;
+                padding: 0 10px;
+                font-size: 12px;
+            }
+            .option-row.active {
+                border: 1.5px solid #20242a;
+                background: #f7f8fa;
+            }
+            .option-row input {
+                width: 13px;
+                height: 13px;
+                accent-color: #20242a;
+            }
+            .option-row strong {
+                margin-left: auto;
+            }
+
+            .order-summary {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 14px;
+            }
+            .order-summary h2 {
+                margin: 0 0 12px;
+                font-size: 13px;
+            }
+            .order-item {
+                min-height: 64px;
+                display: grid;
+                grid-template-columns: 46px 1fr auto;
+                align-items: center;
+                gap: 9px;
+                border-bottom: 1px solid #f0f1f2;
+            }
+            .order-item:last-of-type {
+                border-bottom: 0;
+            }
+            .order-image {
+                width: 44px;
+                height: 44px;
+                border-radius: 4px;
+                background: #e8eaec;
+                overflow: hidden;
+            }
+            .order-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .order-name strong {
+                display: block;
+                margin-bottom: 4px;
+                font-size: 10px;
+            }
+            .order-name span {
+                color: #687180;
+                font-size: 9px;
+            }
+            .order-price {
+                font-size: 10px;
+                font-weight: 800;
+            }
+            .summary-lines {
+                margin-top: 12px;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin: 8px 0;
+                color: #687180;
+                font-size: 11px;
+            }
+            .summary-row strong {
+                color: #20242a;
+            }
+            .total {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 12px 0 10px;
+                padding-top: 10px;
+                border-top: 1px solid var(--line);
+            }
+            .total strong {
+                font-size: 13px;
+            }
+            .total span {
+                color: #ef3038;
+                font-size: 16px;
+                font-weight: 800;
+            }
+            .place-order {
+                width: 100%;
+                height: 38px;
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+            }
+
+            .footer {
+                margin-top: auto;
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0 18px;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            .footer .logo {
+                margin-bottom: 8px;
+                color: #fff;
+                font-size: 16px;
+            }
+            .subscribe {
+                display: grid;
+                grid-template-columns: 1fr 38px;
+                margin-top: 8px;
+            }
+            .subscribe input {
+                min-width: 0;
+                height: 36px;
+                border: 0;
+                border-radius: 3px 0 0 3px;
+                padding-inline: 12px;
+                outline: none;
+            }
+            .subscribe button {
+                border: 0;
+                border-radius: 0 3px 3px 0;
+                background: #fff;
+                cursor: pointer;
+            }
+
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 150px 1fr 130px;
+                }
+                .checkout-layout {
+                    grid-template-columns: 1fr 310px;
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .checkout-layout {
+                    grid-template-columns: 1fr;
+                }
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+                .field.full {
+                    grid-column: auto;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css">`n</head>
+    <body>
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a href="about.html">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tìm kiếm"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tài khoản"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Giỏ hàng"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container checkout-page">
+                <div class="breadcrumb">
+                    <a href="index.html">Trang chủ</a> ›
+                    <a href="#">Giỏ hàng</a> › <strong>Thanh toán</strong>
+                </div>
+                <h1>Thanh toán</h1>
+                <div class="checkout-layout">
+                    <div>
+                        <section class="panel">
+                            <h2>1. Thông tin nhận hàng</h2>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Họ và tên <sup>*</sup></label
+                                    ><input type="text" value="Nguyễn Văn A" />
+                                </div>
+                                <div class="field">
+                                    <label>Số điện thoại <sup>*</sup></label
+                                    ><input type="tel" value="0987 654 321" />
+                                </div>
+                                <div class="field">
+                                    <label>Tỉnh / Thành phố <sup>*</sup></label
+                                    ><select>
+                                        <option>TP. Hồ Chí Minh</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Quận / Huyện <sup>*</sup></label
+                                    ><select>
+                                        <option>Quận 1</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Phường / Xã <sup>*</sup></label
+                                    ><select>
+                                        <option>Phường Bến Nghé</option>
+                                    </select>
+                                </div>
+                                <div class="field full">
+                                    <label>Địa chỉ chi tiết <sup>*</sup></label
+                                    ><input
+                                        type="text"
+                                        placeholder="Số nhà, tên đường..."
+                                    />
+                                </div>
+                            </div>
+                            <label class="remember"
+                                ><input type="checkbox" checked />Lưu địa chỉ
+                                này cho lần mua sau</label
+                            >
+                        </section>
+
+                        <section class="panel">
+                            <h2>2. Phương thức vận chuyển</h2>
+                            <label class="option-row active"
+                                ><input
+                                    type="radio"
+                                    name="shipping"
+                                    checked
+                                /><svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                >
+                                    <circle cx="12" cy="12" r="8"></circle>
+                                    <path d="M12 7v5l3 2"></path></svg
+                                ><span>Giao hàng tiêu chuẩn (2 – 4 ngày)</span
+                                ><strong>30.000đ</strong></label
+                            >
+                        </section>
+
+                        <section class="panel">
+                            <h2>3. Phương thức thanh toán</h2>
+                            <label class="option-row active"
+                                ><input
+                                    type="radio"
+                                    name="payment"
+                                    checked
+                                /><span
+                                    >Thanh toán khi nhận hàng (COD)</span
+                                ></label
+                            >
+                            <label class="option-row"
+                                ><input type="radio" name="payment" /><span
+                                    >Thanh toán qua VNPay</span
+                                ></label
+                            >
+                            <label class="option-row"
+                                ><input type="radio" name="payment" /><span
+                                    >Thanh toán qua MoMo</span
+                                ></label
+                            >
+                        </section>
+                    </div>
+
+                    <aside class="order-summary">
+                        <h2>Đơn hàng (2 sản phẩm)</h2>
+                        <article class="order-item">
+                            <div class="order-image">
+                                <img
+                                    src="../public/images/menstyle/product-tshirt.jpg"
+                                    alt="Áo thun basic cotton"
+                                />
+                            </div>
+                            <div class="order-name">
+                                <strong>Áo thun basic cotton</strong
+                                ><span>Size: M · SL: 1</span>
+                            </div>
+                            <span class="order-price">199.000đ</span>
+                        </article>
+                        <article class="order-item">
+                            <div class="order-image">
+                                <img
+                                    src="../public/images/menstyle/product-oxford.jpg"
+                                    alt="Áo sơ mi oxford"
+                                />
+                            </div>
+                            <div class="order-name">
+                                <strong>Áo sơ mi oxford</strong
+                                ><span>Size: L · SL: 1</span>
+                            </div>
+                            <span class="order-price">399.000đ</span>
+                        </article>
+                        <div class="summary-lines">
+                            <div class="summary-row">
+                                <span>Tạm tính</span><strong>598.000đ</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Giảm giá</span><strong>-50.000đ</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Phí vận chuyển</span
+                                ><strong>30.000đ</strong>
+                            </div>
+                        </div>
+                        <div class="total">
+                            <strong>Tổng thanh toán</strong
+                            ><span>578.000đ</span>
+                        </div>
+                        <a
+                            class="place-order"
+                            href="order-success.html"
+                            style="
+                                display: grid;
+                                place-items: center;
+                                text-decoration: none;
+                            "
+                            >Đặt hàng</a
+                        >
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>
+                        Thương hiệu thời trang nam với phong cách tối giản, hiện
+                        đại<br />và chất lượng.
+                    </p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="#">Giới thiệu</a><a href="#">Liên hệ</a
+                    ><a href="#">Cửa hàng</a><a href="#">Liên hệ</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="#">Chính sách mua hàng</a
+                    ><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a>
+                </div>
+                <div>
+                    <h3>Đăng ký nhận tin</h3>
+                    <p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p>
+                    <form class="subscribe" onsubmit="event.preventDefault()">
+                        <input
+                            type="email"
+                            placeholder="Nhập email của bạn"
+                            aria-label="Email"
+                        /><button type="submit" aria-label="Đăng ký">→</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>`n</body>
+</html>
