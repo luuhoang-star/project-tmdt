@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE Admin - Chi tiết khách hàng</title>
+        <link rel="stylesheet" href="admin.css" />
+        <link rel="stylesheet" href="admin-ux.css" />
+        <style>
+            .customer-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+            }
+            .customer-head h1 {
+                margin: 0;
+                font-size: 20px;
+            }
+            .customer-grid {
+                display: grid;
+                grid-template-columns: 300px 1fr;
+                gap: 16px;
+            }
+            .detail-panel {
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                padding: 16px;
+            }
+            .detail-panel h2 {
+                margin: 0 0 14px;
+                font-size: 13px;
+            }
+            .detail-panel p {
+                margin: 7px 0;
+                color: #687180;
+                font-size: 11px;
+            }
+            .detail-panel p strong {
+                color: #20242a;
+            }
+            .customer-profile {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 14px;
+            }
+            .customer-avatar {
+                width: 54px;
+                height: 54px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                background: #e8edf3;
+                font-weight: 900;
+            }
+            .customer-profile strong {
+                display: block;
+                margin-bottom: 4px;
+            }
+            .customer-profile span {
+                color: #687180;
+                font-size: 10px;
+            }
+            .metrics {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+            .metric {
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                padding: 12px;
+            }
+            .metric span {
+                display: block;
+                color: #687180;
+                font-size: 10px;
+            }
+            .metric strong {
+                display: block;
+                margin-top: 6px;
+                font-size: 16px;
+            }
+            .mini-order {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 8px;
+                border-top: 1px solid #edf0f2;
+                padding: 10px 0;
+                font-size: 11px;
+            }
+            .mini-order strong {
+                color: #3478eb;
+            }
+            @media (max-width: 760px) {
+                .customer-grid {
+                    grid-template-columns: 1fr;
+                }
+                .metrics {
+                    grid-template-columns: 1fr;
+                }
+                .mini-order {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <aside class="sidebar">
+            <div class="brand">
+                <a class="brand-name" href="../front-end/index.html">MENSTYLE<sup>®</sup></a><span class="admin-badge">Admin</span>
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a>
+                <a href="orders.html"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span>Đơn hàng</span><span class="badge">12</span></a>
+                <a href="payments.html"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Thanh toán</span></a>
+                <a href="refunds.html"><svg viewBox="0 0 24 24"><path d="M3 10h11a5 5 0 0 1 0 10H9"></path><path d="M7 6l-4 4 4 4"></path></svg><span>Hoàn tiền</span></a>
+                <a href="shipments.html"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="10" rx="1"></rect><path d="M16 9h4l3 3v4h-7V9z"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span>Vận chuyển</span></a>
+                <a href="products.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5V3h8v2M8 12h8"></path></svg><span>Sản phẩm</span></a>
+                <a href="categories.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>Danh mục</span></a>
+                <a href="attributes.html"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg><span>Thuộc tính</span></a>
+                <a href="inventory.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"></path></svg><span>Tồn kho</span></a>
+                <a href="coupons.html"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM14 7v12"></path></svg><span>Khuyến mãi</span></a>
+                <a class="active" href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6"></path></svg><span>Khách hàng</span></a>
+                <a href="reviews.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"></path></svg><span>Đánh giá</span></a>
+                <a href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Báo cáo</span></a>
+                <a href="staff.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg><span>Nhân viên</span></a>
+                <a href="permissions.html"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Phân quyền</span></a>
+                <a href="activity.html"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg><span>Nhật ký</span></a>
+                <a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span>Cài đặt</span></a>
+            </nav>
+            <a class="sidebar-store" href="../front-end/index.html"><span>Xem cửa hàng</span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg></a>
+        </aside>
+        <div class="main">
+            <header class="topbar">
+                <div class="profile-chip">
+                    <span class="avatar">AD</span><span>Admin</span>
+                </div>
+            </header>
+            <main class="content">
+                <a class="back-link" href="customers.html"
+                    >← Quay lại khách hàng</a
+                >
+                <div class="customer-head">
+                    <h1>Chi tiết khách hàng</h1>
+                    <button
+                        class="primary-button"
+                        type="button"
+                        id="lockCustomer"
+                    >
+                        Khóa tài khoản
+                    </button>
+                </div>
+                <div class="customer-grid">
+                    <aside class="detail-panel">
+                        <div class="customer-profile">
+                            <div class="customer-avatar">NA</div>
+                            <div>
+                                <strong id="customerName">Nguyễn Văn A</strong
+                                ><span id="customerCode"
+                                    >KH0012 · Hoạt động</span
+                                >
+                            </div>
+                        </div>
+                        <p>
+                            Email:
+                            <strong id="customerEmail"
+                                >nguyenvana@gmail.com</strong
+                            >
+                        </p>
+                        <p>
+                            Điện thoại:
+                            <strong id="customerPhone">0987 654 321</strong>
+                        </p>
+                        <p>Ngày sinh: <strong>12/05/1995</strong></p>
+                        <p>Giới tính: <strong>Nam</strong></p>
+                        <p>Ngày tham gia: <strong>12/01/2024</strong></p>
+                        <p>
+                            Địa chỉ mặc định:
+                            <strong
+                                >123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh</strong
+                            >
+                        </p>
+                    </aside>
+                    <section>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span>Tổng đơn hàng</span><strong>12</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Tổng chi tiêu</span
+                                ><strong>3.450.000đ</strong>
+                            </div>
+                            <div class="metric">
+                                <span>Điểm tích lũy</span><strong>345</strong>
+                            </div>
+                        </div>
+                        <div class="detail-panel">
+                            <h2>Lịch sử đơn hàng</h2>
+                            <div class="mini-order">
+                                <strong>#MS2405019</strong><span>578.000đ</span
+                                ><span>Chờ xác nhận</span>
+                            </div>
+                            <div class="mini-order">
+                                <strong>#MS2404987</strong><span>699.000đ</span
+                                ><span>Hoàn thành</span>
+                            </div>
+                            <div class="mini-order">
+                                <strong>#MS2404501</strong><span>458.000đ</span
+                                ><span>Hoàn thành</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+        <script src="admin-ux.js"></script>
+    </body>
+</html>

@@ -5,43 +5,53 @@
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>MENSTYLE Admin - Thuộc tính</title>
         <link rel="stylesheet" href="admin.css" />
-    <link rel="stylesheet" href="admin-ux.css">`n</head>
+        <link rel="stylesheet" href="admin-ux.css" />
+    </head>
     <body>
         <aside class="sidebar">
             <div class="brand">
-                <a class="brand-name" href="../front-end/index.html"
-                    >MENSTYLE<sup>®</sup></a
-                ><span class="admin-badge">Admin</span>
+                <a class="brand-name" href="../front-end/index.html">MENSTYLE<sup>®</sup></a><span class="admin-badge">Admin</span>
             </div>
             <nav class="menu">
-                <a href="dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a
-                ><a href="orders.html"
-                    ><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span>Đơn hàng</span><span class="badge">12</span></a
-                ><a href="products.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5V3h8v2M8 12h8"></path></svg><span>Sản phẩm</span></a
-                ><a href="categories.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>Danh mục</span></a
-                ><a class="active" href="attributes.html"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg><span>Thuộc tính</span></a
-                ><a href="inventory.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"></path></svg><span>Tồn kho</span></a
-                ><a href="coupons.html"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM14 7v12"></path></svg><span>Khuyến mãi</span></a
-                ><a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6"></path></svg><span>Khách hàng</span></a
-                ><a href="reviews.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"></path></svg><span>Đánh giá</span></a
-                ><a href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Báo cáo</span></a
-                ><a href="staff.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg><span>Nhân viên</span></a
-                ><a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span>Cài đặt</span></a>
+                <a href="dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a>
+                <a href="orders.html"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span>Đơn hàng</span><span class="badge">12</span></a>
+                <a href="payments.html"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Thanh toán</span></a>
+                <a href="refunds.html"><svg viewBox="0 0 24 24"><path d="M3 10h11a5 5 0 0 1 0 10H9"></path><path d="M7 6l-4 4 4 4"></path></svg><span>Hoàn tiền</span></a>
+                <a href="shipments.html"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="10" rx="1"></rect><path d="M16 9h4l3 3v4h-7V9z"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span>Vận chuyển</span></a>
+                <a href="products.html"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5V3h8v2M8 12h8"></path></svg><span>Sản phẩm</span></a>
+                <a href="categories.html"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>Danh mục</span></a>
+                <a class="active" href="attributes.html"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M17 4v16"></path></svg><span>Thuộc tính</span></a>
+                <a href="inventory.html"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"></path></svg><span>Tồn kho</span></a>
+                <a href="coupons.html"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM14 7v12"></path></svg><span>Khuyến mãi</span></a>
+                <a href="customers.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c.5-4 2.5-6 6-6s5.5 2 6 6"></path></svg><span>Khách hàng</span></a>
+                <a href="reviews.html"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.4 1.1 6.3L12 17.8l-5.6 2.7 1.1-6.3L3 9.8l6-.8z"></path></svg><span>Đánh giá</span></a>
+                <a href="reports.html"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span>Báo cáo</span></a>
+                <a href="staff.html"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M8 6V4h8v2M3 11h18M10 10v3h4v-3"></path></svg><span>Nhân viên</span></a>
+                <a href="permissions.html"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"></path><path d="M9 12l2 2 4-4"></path></svg><span>Phân quyền</span></a>
+                <a href="activity.html"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg><span>Nhật ký</span></a>
+                <a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg><span>Cài đặt</span></a>
             </nav>
-            <a class="sidebar-store" href="../front-end/index.html"
-                ><span>Xem cửa hàng</span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg></a
-            >
+            <a class="sidebar-store" href="../front-end/index.html"><span>Xem cửa hàng</span><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M10 5H5v14h14v-5"></path></svg></a>
         </aside>
         <div class="main">
             <header class="topbar">
                 <label class="search"
-                    ><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span
+                    ><span
+                        ><svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path></svg></span
                     ><input type="search" placeholder="Tìm kiếm (Ctrl + K)"
                 /></label>
                 <div class="top-actions">
-                    <div class="bell"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg><span class="bell-dot"></span></div>
+                    <div class="bell">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
+                            ></path></svg
+                        ><span class="bell-dot"></span>
+                    </div>
                     <div class="profile-chip">
-                        <span class="avatar">tuong</span><span>Admin</span>
+                        <span class="avatar">AD</span><span>Admin</span>
                     </div>
                 </div>
             </header>
@@ -81,8 +91,19 @@
                                 </td>
                                 <td>
                                     <div class="actions">
-                                        <button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg></button
-                                        ><button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"></path></svg></button>
+                                        <button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"
+                                                ></path>
+                                            </svg></button
+                                        ><button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                                ></path>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -97,8 +118,19 @@
                                 </td>
                                 <td>
                                     <div class="actions">
-                                        <button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg></button
-                                        ><button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"></path></svg></button>
+                                        <button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"
+                                                ></path>
+                                            </svg></button
+                                        ><button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                                ></path>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -113,8 +145,19 @@
                                 </td>
                                 <td>
                                     <div class="actions">
-                                        <button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg></button
-                                        ><button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"></path></svg></button>
+                                        <button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"
+                                                ></path>
+                                            </svg></button
+                                        ><button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                                ></path>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -129,8 +172,19 @@
                                 </td>
                                 <td>
                                     <div class="actions">
-                                        <button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg></button
-                                        ><button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"></path></svg></button>
+                                        <button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"
+                                                ></path>
+                                            </svg></button
+                                        ><button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                                ></path>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -145,8 +199,19 @@
                                 </td>
                                 <td>
                                     <div class="actions">
-                                        <button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg></button
-                                        ><button class="icon-action"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"></path></svg></button>
+                                        <button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"
+                                                ></path>
+                                            </svg></button
+                                        ><button class="icon-action">
+                                            <svg viewBox="0 0 24 24">
+                                                <path
+                                                    d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"
+                                                ></path>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -155,5 +220,6 @@
                 </section>
             </main>
         </div>
-    <script src="admin-ux.js"></script>`n</body>
+        <script src="admin-ux.js"></script>
+    </body>
 </html>
