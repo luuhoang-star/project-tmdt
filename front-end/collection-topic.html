@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Chủ đề bộ sưu tập</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --muted: #687180;
+                --line: #e1e4e7;
+                --red: #ef3f46;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button {
+                font: inherit;
+            }
+            .container {
+                width: min(1280px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                background: transparent;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
+            main {
+                flex: 1;
+            }
+            .breadcrumb {
+                height: 38px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                border-bottom: 1px solid #edf0f2;
+                color: #687180;
+                font-size: 11px;
+            }
+            .topic-hero {
+                height: 280px;
+                display: grid;
+                grid-template-columns: 48% 52%;
+                overflow: hidden;
+                margin-top: 18px;
+                border-radius: 6px;
+                background: #e8eaec;
+            }
+            .topic-copy {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 38px;
+            }
+            .topic-copy span {
+                width: max-content;
+                margin-bottom: 10px;
+                border-radius: 20px;
+                padding: 5px 8px;
+                color: #fff;
+                background: #20242a;
+                font-size: 9px;
+                font-weight: 800;
+            }
+            .topic-copy h1 {
+                margin: 0 0 10px;
+                font-size: 34px;
+                line-height: 1.05;
+                letter-spacing: -1px;
+            }
+            .topic-copy p {
+                max-width: 430px;
+                margin: 0 0 18px;
+                color: #687180;
+                font-size: 12px;
+                line-height: 1.6;
+            }
+            .topic-shop-button {
+                height: 34px;
+                display: inline-flex;
+                align-items: center;
+                width: max-content;
+                border-radius: 3px;
+                padding: 0 13px;
+                color: #fff;
+                background: #20242a;
+                font-size: 11px;
+                font-weight: 800;
+            }
+            .topic-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 20%;
+            }
+            .section {
+                padding: 22px 0 38px;
+            }
+            .section-heading {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+            }
+            .section-heading h2 {
+                margin: 0;
+                font-size: 18px;
+            }
+            .section-heading span {
+                color: #687180;
+                font-size: 11px;
+            }
+            .product-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+            .product-card {
+                position: relative;
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                overflow: hidden;
+            }
+            .product-image {
+                height: 300px;
+                background: #e8eaec;
+            }
+            .product-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+            }
+            .product-info {
+                height: 64px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                padding: 10px;
+            }
+            .product-info strong {
+                display: block;
+                margin-bottom: 7px;
+                font-size: 12px;
+            }
+            .price-current {
+                color: #ef3038;
+                font-size: 12px;
+                font-weight: 800;
+            }
+            .price-old {
+                margin-left: 6px;
+                color: #999;
+                font-size: 9px;
+                text-decoration: line-through;
+            }
+            .add-cart {
+                width: 32px;
+                height: 32px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                cursor: pointer;
+            }
+            .add-cart svg {
+                width: 15px;
+                height: 15px;
+                fill: none;
+                stroke: currentColor;
+            }
+            .add-cart.is-added {
+                background: #087a50;
+            }
+            .footer {
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .product-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .topic-hero {
+                    height: auto;
+                    grid-template-columns: 1fr;
+                }
+                .topic-copy {
+                    min-height: 220px;
+                    padding: 28px 22px;
+                }
+                .topic-image {
+                    height: 220px;
+                }
+                .product-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 10px;
+                }
+                .product-image {
+                    height: 220px;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav" aria-label="Điều hướng chính">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a class="active" href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a href="about.html">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <a
+                        class="icon-button"
+                        href="cart.html"
+                        aria-label="Giỏ hàng"
+                        ><svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span></a
+                    >
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Trang chủ</a> /
+                    <a href="collection.html">Bộ sưu tập</a> /
+                    <strong id="breadcrumbTopic">Chủ đề</strong>
+                </div>
+                <section class="topic-hero">
+                    <div class="topic-copy">
+                        <span id="topicLabel">BỘ SƯU TẬP</span>
+                        <h1 id="topicTitle">Basic Essentials</h1>
+                        <p id="topicDescription">
+                            Những món đồ tối giản, dễ phối và phù hợp cho mặc
+                            hằng ngày.
+                        </p>
+                        <a class="topic-shop-button" href="products.html"
+                            >Xem sản phẩm →</a
+                        >
+                    </div>
+                    <img
+                        class="topic-image"
+                        id="topicImage"
+                        src="../public/images/menstyle/category-minimal.jpg"
+                        alt=""
+                    />
+                </section>
+                <section class="section">
+                    <div class="section-heading">
+                        <h2>Sản phẩm trong chủ đề</h2>
+                        <span id="topicCount">4 sản phẩm</span>
+                    </div>
+                    <div class="product-grid" id="topicProducts"></div>
+                </section>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-inner container">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>Thời trang nam tối giản và dễ phối.</p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="about.html">Giới thiệu</a
+                    ><a href="faq.html">Câu hỏi thường gặp</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="policy.html#shipping">Vận chuyển</a
+                    ><a href="policy.html#returns">Đổi trả</a>
+                </div>
+                <div>
+                    <h3>Liên hệ</h3>
+                    <p>Hotline: 1900 1234</p>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>
+        <script>
+            const topics = {
+                'basic-essentials': {
+                    label: 'DAILY BASIC',
+                    title: 'Basic Essentials',
+                    description:
+                        'Những món đồ tối giản, thoải mái và dễ phối cho phong cách hằng ngày.',
+                    image: '../public/images/menstyle/category-minimal.jpg',
+                    products: [
+                        [
+                            'Áo thun basic cotton',
+                            '199.000đ',
+                            '249.000đ',
+                            'product-tshirt.jpg',
+                        ],
+                        [
+                            'Áo thun logo minimal',
+                            '249.000đ',
+                            '',
+                            'category-minimal.jpg',
+                        ],
+                        [
+                            'Áo polo basic',
+                            '349.000đ',
+                            '',
+                            'category-minimal.jpg',
+                        ],
+                        [
+                            'Quần short basic',
+                            '329.000đ',
+                            '',
+                            'category-shorts.jpg',
+                        ],
+                    ],
+                },
+                'smart-office': {
+                    label: 'SMART OFFICE',
+                    title: 'Smart Office',
+                    description:
+                        'Sơ mi Oxford, quần dài và áo nhẹ giúp bạn diện lịch sự mà vẫn thoải mái.',
+                    image: '../public/images/menstyle/product-oxford.jpg',
+                    products: [
+                        [
+                            'Áo sơ mi oxford',
+                            '399.000đ',
+                            '',
+                            'product-oxford.jpg',
+                        ],
+                        [
+                            'Quần kaki slimfit',
+                            '459.000đ',
+                            '',
+                            'product-khaki.jpg',
+                        ],
+                        [
+                            'Áo sơ mi trắng',
+                            '379.000đ',
+                            '',
+                            'product-oxford.jpg',
+                        ],
+                        [
+                            'Quần âu slimfit',
+                            '520.000đ',
+                            '',
+                            'product-khaki.jpg',
+                        ],
+                    ],
+                },
+                'street-layering': {
+                    label: 'STREET LAYERING',
+                    title: 'Street Layering',
+                    description:
+                        'Áo khoác, lớp áo tôn dáng và phụ kiện tạo phong cách đường phố hiện đại.',
+                    image: '../public/images/menstyle/product-bomber.jpg',
+                    products: [
+                        [
+                            'Áo khoác bomber',
+                            '699.000đ',
+                            '799.000đ',
+                            'product-bomber.jpg',
+                        ],
+                        [
+                            'Áo thun oversize',
+                            '279.000đ',
+                            '',
+                            'category-minimal.jpg',
+                        ],
+                        [
+                            'Áo cardigan minimal',
+                            '589.000đ',
+                            '',
+                            'product-bomber.jpg',
+                        ],
+                        ['Quần dài cargo', '489.000đ', '', 'product-khaki.jpg'],
+                    ],
+                },
+                'urban-minimalist': {
+                    label: 'LOOKBOOK 2026',
+                    title: 'Urban Minimalist',
+                    description:
+                        'Tông đen, trắng, be kết hợp form tối giản cho phong cách công sở và dạo phố.',
+                    image: '../public/images/menstyle/hero-banner.jpg',
+                    products: [
+                        [
+                            'Áo sơ mi oxford',
+                            '399.000đ',
+                            '',
+                            'product-oxford.jpg',
+                        ],
+                        [
+                            'Áo khoác bomber',
+                            '699.000đ',
+                            '799.000đ',
+                            'product-bomber.jpg',
+                        ],
+                        [
+                            'Quần kaki slimfit',
+                            '459.000đ',
+                            '',
+                            'product-khaki.jpg',
+                        ],
+                        [
+                            'Áo thun basic cotton',
+                            '199.000đ',
+                            '249.000đ',
+                            'product-tshirt.jpg',
+                        ],
+                    ],
+                },
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const key = params.get('theme') || 'urban-minimalist';
+            const topic = topics[key] || topics['urban-minimalist'];
+
+            document.getElementById('topicLabel').textContent = topic.label;
+            document.getElementById('topicTitle').textContent = topic.title;
+            document.getElementById('topicDescription').textContent =
+                topic.description;
+            document.getElementById('topicImage').src = topic.image;
+            document.getElementById('topicImage').alt = topic.title;
+            document.getElementById('breadcrumbTopic').textContent =
+                topic.title;
+            document.getElementById('topicCount').textContent =
+                `${topic.products.length} sản phẩm`;
+            document.title = `MENSTYLE - ${topic.title}`;
+
+            const grid = document.getElementById('topicProducts');
+            grid.innerHTML = topic.products
+                .map(
+                    ([name, price, oldPrice, image]) => `
+            <article class="product-card">
+                <div class="product-image"><img src="../public/images/menstyle/${image}" alt="${name}"></div>
+                <div class="product-info">
+                    <div><strong>${name}</strong><div><span class="price-current">${price}</span>${oldPrice ? `<span class="price-old">${oldPrice}</span>` : ''}</div></div>
+                    <button class="add-cart" type="button" data-name="${name}" aria-label="Thêm ${name} vào giỏ"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button>
+                </div>
+            </article>
+        `,
+                )
+                .join('');
+            grid.querySelectorAll('.add-cart').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const countNodes = document.querySelectorAll('.cart-count');
+                    countNodes.forEach((badge) => {
+                        badge.textContent = String(
+                            Number(badge.textContent) + 1,
+                        );
+                    });
+                    localStorage.setItem(
+                        'menstyle-cart-count',
+                        countNodes[0]?.textContent || '3',
+                    );
+                    button.classList.add('is-added');
+                    if (typeof showToast === 'function')
+                        showToast(
+                            `Đã thêm ${button.dataset.name} vào giỏ hàng`,
+                        );
+                    window.setTimeout(
+                        () => button.classList.remove('is-added'),
+                        700,
+                    );
+                });
+            });
+        </script>
+    </body>
+</html>

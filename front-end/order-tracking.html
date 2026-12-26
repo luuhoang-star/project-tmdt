@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Theo dõi vận đơn</title>
+        <link rel="stylesheet" href="ux.css" />
+        <style>
+            body {
+                margin: 0;
+                color: #20232a;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .container {
+                width: min(960px, calc(100% - 32px));
+                margin: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                text-decoration: none;
+                color: inherit;
+            }
+            .search-track {
+                display: grid;
+                grid-template-columns: 1fr 120px;
+                gap: 8px;
+                margin: 28px 0;
+            }
+            .search-track input,
+            .search-track button {
+                height: 42px;
+                border: 1px solid #dfe3e7;
+                border-radius: 4px;
+                padding: 0 12px;
+            }
+            .search-track button {
+                border: 0;
+                background: #20232a;
+                color: #fff;
+            }
+            .tracking-card {
+                border: 1px solid #e1e4e7;
+                border-radius: 6px;
+                padding: 20px;
+            }
+            .tracking-head {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                border-bottom: 1px solid #edf0f2;
+                padding-bottom: 14px;
+            }
+            .status {
+                height: 24px;
+                padding: 6px 9px;
+                border-radius: 12px;
+                background: #20232a;
+                color: #fff;
+                font-size: 10px;
+            }
+            .timeline {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                margin: 24px 0;
+            }
+            .step {
+                text-align: center;
+                position: relative;
+                color: #687180;
+                font-size: 11px;
+            }
+            .step:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 13px;
+                left: 50%;
+                width: 100%;
+                height: 2px;
+                background: #edf0f2;
+            }
+            .step.done:not(:last-child)::after {
+                background: #20232a;
+            }
+            .dot {
+                position: relative;
+                z-index: 1;
+                width: 28px;
+                height: 28px;
+                display: grid;
+                place-items: center;
+                margin: 0 auto 8px;
+                border: 1px solid #dfe3e7;
+                border-radius: 50%;
+                background: #fff;
+            }
+            .step.done .dot {
+                border-color: #20232a;
+                background: #20232a;
+                color: #fff;
+            }
+            .step strong {
+                display: block;
+                color: #20232a;
+                margin-bottom: 4px;
+            }
+            .shipment-info {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .shipment-info div {
+                border: 1px solid #edf0f2;
+                border-radius: 5px;
+                padding: 12px;
+                font-size: 12px;
+            }
+            .shipment-info span {
+                display: block;
+                color: #687180;
+                margin-bottom: 5px;
+            }
+            .actions {
+                display: flex;
+                gap: 8px;
+                margin-top: 16px;
+            }
+            .button {
+                height: 36px;
+                display: grid;
+                place-items: center;
+                border: 1px solid #dfe3e7;
+                border-radius: 4px;
+                padding: 0 12px;
+                text-decoration: none;
+                color: inherit;
+                font-size: 12px;
+            }
+            @media (max-width: 640px) {
+                .search-track,
+                .shipment-info {
+                    grid-template-columns: 1fr;
+                }
+                .tracking-head {
+                    flex-direction: column;
+                }
+                .timeline {
+                    overflow-x: auto;
+                }
+                .step {
+                    min-width: 150px;
+                }
+                .actions {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE®</a>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <form class="search-track" onsubmit="event.preventDefault()">
+                    <input
+                        type="text"
+                        value="MS2405009"
+                        aria-label="Mã đơn hoặc mã vận đơn"
+                    /><button type="submit">Theo dõi</button>
+                </form>
+                <section class="tracking-card">
+                    <div class="tracking-head">
+                        <div>
+                            <h1 style="margin: 0 0 5px">Đơn hàng #MS2405009</h1>
+                            <span>Ngày đặt: 01/05/2026</span>
+                        </div>
+                        <span class="status">Đang giao</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="step done">
+                            <span class="dot">✓</span
+                            ><strong>Đã đặt hàng</strong
+                            ><span>01/05 09:20</span>
+                        </div>
+                        <div class="step done">
+                            <span class="dot">✓</span
+                            ><strong>Đã xác nhận</strong
+                            ><span>01/05 10:15</span>
+                        </div>
+                        <div class="step done">
+                            <span class="dot">→</span><strong>Đang giao</strong
+                            ><span>02/05 08:30</span>
+                        </div>
+                        <div class="step">
+                            <span class="dot">✓</span
+                            ><strong>Giao thành công</strong
+                            ><span>Dự kiến 04/05</span>
+                        </div>
+                    </div>
+                    <div class="shipment-info">
+                        <div>
+                            <span>Đơn vị vận chuyển</span
+                            ><strong>Giao Hàng Nhanh</strong>
+                        </div>
+                        <div>
+                            <span>Mã vận đơn</span><strong>GHN123456789</strong>
+                        </div>
+                        <div>
+                            <span>Địa chỉ nhận</span
+                            ><strong>Quận 1, TP. Hồ Chí Minh</strong>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <a
+                            class="button"
+                            href="order-detail.html?code=MS2405009&status=shipping"
+                            >Xem chi tiết đơn</a
+                        ><a class="button" href="return-request.html"
+                            >Yêu cầu trả hàng</a
+                        >
+                    </div>
+                </section>
+            </div>
+        </main>
+        <script src="ux.js"></script>
+    </body>
+</html>

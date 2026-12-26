@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MENSTYLE - Câu hỏi thường gặp</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --muted: #687180;
+                --line: #e5e7e9;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .container {
+                width: min(1280px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            main {
+                flex: 1;
+            }
+            .faq-page {
+                max-width: 800px;
+                padding: 28px 0 50px;
+            }
+            h1 {
+                margin: 0 0 8px;
+                font-size: 26px;
+            }
+            .intro {
+                margin: 0 0 18px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+            details {
+                border-bottom: 1px solid var(--line);
+                padding: 14px 0;
+            }
+            summary {
+                list-style: none;
+                cursor: pointer;
+                font-size: 13px;
+                font-weight: 800;
+            }
+            summary::-webkit-details-marker {
+                display: none;
+            }
+            summary::after {
+                content: '+';
+                float: right;
+            }
+            details[open] summary::after {
+                content: '−';
+            }
+            details p {
+                margin: 10px 34px 0 0;
+                color: var(--muted);
+                font-size: 12px;
+                line-height: 1.7;
+            }
+            .footer {
+                margin-top: auto;
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .nav {
+                    display: none;
+                }
+                .faq-page {
+                    width: calc(100% - 24px);
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 18px;
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav" aria-label="Điều hướng chính">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a href="about.html">Về chúng tôi</a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <div class="faq-page container">
+                <h1>Câu hỏi thường gặp</h1>
+                <p class="intro">
+                    Các câu hỏi phổ biến về đặt hàng, giao hàng, đổi size và
+                    thanh toán.
+                </p>
+                <details open>
+                    <summary>Làm sao để chọn đúng size?</summary>
+                    <p>
+                        Xem bảng
+                        <a href="size-guide.html"><u>hướng dẫn chọn size</u></a
+                        >. Nếu số đo nằm giữa hai size, bạn nên chọn size lớn
+                        hơn hoặc liên hệ hotline để được tư vấn.
+                    </p>
+                </details>
+                <details>
+                    <summary>Thời gian giao hàng là bao lâu?</summary>
+                    <p>
+                        Giao tiêu chuẩn từ 2 – 5 ngày làm việc tùy khu vực. Đơn
+                        hỏa tốc trong nội thành được áp dụng theo địa chỉ nhận
+                        hàng.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        Tôi có thể đổi size sau khi nhận hàng không?
+                    </summary>
+                    <p>
+                        Có. Sản phẩm đổi còn nguyên tem, chưa giặt và chưa sử
+                        dụng trong vòng 7 ngày. Liên hệ qua hotline hoặc mục Đơn
+                        hàng của tôi để tạo yêu cầu.
+                    </p>
+                </details>
+                <details>
+                    <summary>Cửa hàng hỗ trợ thanh toán nào?</summary>
+                    <p>
+                        MENSTYLE hỗ trợ COD, VNPay và MoMo. Một số khuyến mãi có
+                        thể áp dụng riêng theo từng phương thức thanh toán.
+                    </p>
+                </details>
+                <details>
+                    <summary>Sản phẩm hết hàng có thể đặt trước không?</summary>
+                    <p>
+                        Bạn có thể liên hệ cửa hàng để được thông báo khi sản
+                        phẩm restock. Không áp dụng đặt cọc nếu chưa có xác nhận
+                        tồn kho.
+                    </p>
+                </details>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-inner container">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>Thời trang nam tối giản và dễ phối.</p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="about.html">Giới thiệu</a
+                    ><a href="faq.html">Câu hỏi thường gặp</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="policy.html#shipping">Vận chuyển</a
+                    ><a href="policy.html#returns">Đổi trả</a>
+                </div>
+                <div>
+                    <h3>Liên hệ</h3>
+                    <p>Hotline: 1900 1234</p>
+                    <p>Email: support@menstyle.vn</p>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>
+    </body>
+</html>

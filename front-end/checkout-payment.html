@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Xác nhận thanh toán</title>
+        <link rel="stylesheet" href="ux.css" />
+        <style>
+            body{margin:0;color:#20232a;background:#f6f7f8;font-family:Arial,Helvetica,sans-serif}
+            .container{width:min(860px,calc(100% - 32px));margin:auto}
+            .topbar{height:58px;background:#fff;border-bottom:1px solid #e5e7eb}
+            .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+            .logo{font-size:20px;font-weight:900;text-decoration:none;color:inherit}
+            main{padding:28px 0}.payment-card{display:grid;grid-template-columns:1fr 280px;gap:16px}
+            .panel{border:1px solid #e1e4e7;border-radius:6px;background:#fff;padding:18px}
+            h1,h2{margin:0 0 14px}.payment-option{display:grid;grid-template-columns:44px 1fr 20px;align-items:center;gap:10px;padding:12px;border:1px solid #e1e4e7;border-radius:5px;margin-bottom:8px}
+            .payment-option.active{border-color:#20232a}.payment-icon{height:44px;display:grid;place-items:center;border-radius:4px;background:#edf0f3;font-weight:800}
+            .summary-row{display:flex;justify-content:space-between;margin:9px 0;color:#687180}.summary-row strong{color:#20232a}.total{display:flex;justify-content:space-between;border-top:1px solid #e1e4e7;margin-top:14px;padding-top:14px;font-size:16px;font-weight:800}
+            .action-row{display:flex;gap:8px;margin-top:16px}.button{height:38px;border:1px solid #dfe3e7;border-radius:4px;padding:0 14px;background:#fff;text-decoration:none;color:inherit;display:grid;place-items:center}.button.primary{border:0;background:#20232a;color:#fff}.note{margin-top:12px;color:#687180;font-size:12px}
+            @media(max-width:720px){.payment-card{grid-template-columns:1fr}.action-row{flex-direction:column}.button{width:100%}}
+        </style>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE®</a
+                ><span>Thanh toán an toàn</span>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div class="payment-card">
+                    <section class="panel">
+                        <h1>Chọn phương thức thanh toán</h1>
+                        <label class="payment-option active"
+                            ><input type="radio" name="payment" checked /><span
+                                class="payment-icon"
+                                >COD</span
+                            ><span
+                                ><strong>Thanh toán khi nhận hàng</strong
+                                ><br /><small
+                                    >Không cần thanh toán trước</small
+                                ></span
+                            ></label
+                        >
+                        <label class="payment-option"
+                            ><input type="radio" name="payment" /><span
+                                class="payment-icon"
+                                >VN</span
+                            ><span
+                                ><strong>VNPay</strong><br /><small
+                                    >Thẻ ATM, thẻ quốc tế hoặc ví</small
+                                ></span
+                            ></label
+                        >
+                        <label class="payment-option"
+                            ><input type="radio" name="payment" /><span
+                                class="payment-icon"
+                                >MO</span
+                            ><span
+                                ><strong>Ví MoMo</strong><br /><small
+                                    >Mở ứng dụng MoMo để xác nhận</small
+                                ></span
+                            ></label
+                        >
+                        <div class="action-row">
+                            <a class="button" href="checkout.html"
+                                >Quay lại thông tin</a
+                            ><a
+                                class="button primary"
+                                id="payButton"
+                                href="order-success.html"
+                                >Xác nhận thanh toán</a
+                            >
+                        </div>
+                        <p class="note">
+                            Trang demo: phương thức thanh toán sẽ được lưu cùng
+                            đơn hàng khi kết nối API.
+                        </p>
+                    </section>
+                    <aside class="panel">
+                        <h2>Đơn hàng demo</h2>
+                        <div class="summary-row">
+                            <span>Áo thun basic cotton × 1</span
+                            ><strong>298.000đ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Giảm giá MEN50K</span
+                            ><strong>-50.000đ</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span><strong>30.000đ</strong>
+                        </div>
+                        <div class="total">
+                            <span>Tổng thanh toán</span><span>278.000đ</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+        <script>
+            document.querySelectorAll('.payment-option').forEach((option) => {
+                option.addEventListener('click', () => {
+                    document
+                        .querySelectorAll('.payment-option')
+                        .forEach((item) => item.classList.remove('active'));
+                    option.classList.add('active');
+                    option.querySelector('input').checked = true;
+                });
+            });
+        </script>
+        <script src="ux.js"></script>
+    </body>
+</html>

@@ -1,20 +1,886 @@
 <!doctype html>
 <html lang="vi">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MENSTYLE - Bộ sưu tập</title>
-<style>
-:root{--ink:#20232a;--line:#e1e4e7;--red:#ef3f46;--navy:#172235}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-.topbar{height:58px;border-bottom:1px solid #eee}.topbar-inner{height:100%;display:grid;grid-template-columns:220px 1fr 220px;align-items:center}.logo{font-size:20px;font-weight:900;letter-spacing:-1.5px}.logo sup{font-size:7px;position:relative;top:-.8em}.nav{height:100%;display:flex;justify-content:center;align-items:center;gap:24px;font-size:13px}.nav a{height:100%;display:flex;align-items:center;position:relative}.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:#20242a}.actions{display:flex;justify-content:flex-end;align-items:center;gap:18px}.icon-button{width:22px;height:24px;display:grid;place-items:center;border:0;padding:0;background:transparent;position:relative}.icon-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}.cart-count{position:absolute;right:-7px;top:-5px;width:17px;height:17px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;color:#fff;background:var(--red);font-size:8px;font-weight:800}
-main{flex:1}.breadcrumb{height:38px;display:flex;align-items:center;border-bottom:1px solid #edf0f2;color:#687180;font-size:10px}.collection-title{padding:16px 0}.collection-title h1{margin:0 0 6px;font-size:22px}.collection-title p{margin:0;color:#687180;font-size:11px}.hero{height:250px;display:grid;grid-template-columns:52% 48%;border-radius:5px;background:#e8eaec;overflow:hidden}.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:32px}.hero-copy span{width:max-content;margin-bottom:10px;padding:5px 8px;border-radius:20px;color:#fff;background:#20242a;font-size:9px;font-weight:800}.hero-copy h2{margin:0 0 8px;font-size:29px}.hero-copy p{max-width:360px;margin:0 0 18px;color:#687180;font-size:11px}.dark-button{width:max-content;height:34px;border:0;border-radius:3px;padding:0 13px;color:#fff;background:#20242a;font-size:11px;font-weight:800}.hero-image{overflow:hidden}.hero-image img{width:100%;height:100%;object-fit:cover}.section{padding-top:18px}.section h2{margin:0 0 12px;font-size:16px}.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.theme-card{height:210px;border:1px solid var(--line);border-radius:5px;overflow:hidden}.theme-image{height:155px;background:#e8eaec}.theme-image img{width:100%;height:100%;object-fit:cover}.theme-info{padding:10px}.theme-info strong{display:block;margin-bottom:5px;font-size:12px}.theme-info span{color:#687180;font-size:10px}.product-heading{display:flex;justify-content:space-between;align-items:center}.product-heading a{font-size:11px;font-weight:800}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}.product-card{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden}.product-image{height:280px;background:#e8eaec}.product-image img{width:100%;height:100%;object-fit:cover}.discount{position:absolute;left:8px;top:8px;height:20px;display:grid;place-items:center;padding:0 7px;border-radius:20px;color:#fff;background:var(--red);font-size:9px;font-weight:800}.product-info{height:58px;display:flex;justify-content:space-between;align-items:flex-end;padding:8px}.product-info strong{display:block;margin-bottom:7px;font-size:11px}.price-current{color:#ef3038;font-size:11px;font-weight:800}.price-old{margin-left:6px;color:#9da2a8;font-size:8px;text-decoration:line-through}.add-cart{width:30px;height:30px;border:0;border-radius:4px;color:#fff;background:#20242a}.add-cart svg{width:14px;height:14px;fill:none;stroke:currentColor}
-.footer{margin-top:auto;min-height:150px;color:#fff;background:var(--navy)}.footer-inner{display:grid;grid-template-columns:2fr 1fr 1.1fr 1.45fr;gap:28px;padding:24px 0 18px}.footer h3{margin:0 0 8px;font-size:12px}.footer p,.footer a{display:block;margin:0 0 5px;color:#d4dae3;font-size:10px;line-height:1.35}.footer .logo{margin-bottom:8px;color:#fff;font-size:16px}.subscribe{display:grid;grid-template-columns:1fr 38px;margin-top:8px}.subscribe input{min-width:0;height:36px;border:0;border-radius:3px 0 0 3px;padding-inline:12px}.subscribe button{border:0;border-radius:0 3px 3px 0;background:#fff}
-@media(max-width:900px){.container{width:calc(100% - 32px)}.topbar-inner{grid-template-columns:150px 1fr 130px}.theme-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1.5fr 1fr 1fr}.footer-inner>div:last-child{grid-column:1/-1}}
-@media(max-width:640px){.container{width:calc(100% - 24px)}.topbar-inner{grid-template-columns:120px 1fr}.nav{display:none}.hero{grid-template-columns:1fr;height:400px}.hero-image{height:180px}.theme-grid,.product-grid{grid-template-columns:1fr 1fr}.footer-inner{grid-template-columns:repeat(2,1fr)}.footer-inner>div:first-child,.footer-inner>div:last-child{grid-column:1/-1}}
-</style>    <link rel="stylesheet" href="ux.css">`n</head>
-<body>
-<header class="topbar"><div class="container topbar-inner"><a class="logo" href="index.html">MENSTYLE<sup>®</sup></a><nav class="nav"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a class="active" href="#">Bộ sưu tập</a><a href="promotions.html">Khuyến mãi</a><a href="about.html">Về chúng tôi</a></nav><div class="actions"><button class="icon-button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></button><button class="icon-button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path></svg></button><button class="icon-button"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg><span class="cart-count">2</span></button></div></div></header>
-<main><div class="container"><div class="breadcrumb">Trang chủ / Bộ sưu tập</div><section class="collection-title"><h1>Bộ sưu tập MENSTYLE</h1><p>Các dòng thiết kế theo mùa, tỏa trung vào phong cách chuẩn và chất liệu bền bỉ.</p></section><section class="hero"><div class="hero-copy"><span>LOOKBOOK 2026</span><h2>Urban Minimalist</h2><p>Bảng màu trung tính đen, trắng, be kết hợp form áo khoác bomber và sơ mi Oxford để ứng dụng linh hoạt cả công sở và dạo phố.</p><button class="dark-button">Khám phá bộ sưu tập →</button></div><div class="hero-image"><img src="../public/images/menstyle/hero-banner.jpg" alt="Urban Minimalist"></div></section>
-<section class="section"><h2>Chủ đề nổi bật</h2><div class="theme-grid"><article class="theme-card"><div class="theme-image"><img src="../public/images/menstyle/category-minimal.jpg" alt=""></div><div class="theme-info"><strong>Basic Essentials</strong><span>18 SẢN PHẨM</span></div></article><article class="theme-card"><div class="theme-image"><img src="../public/images/menstyle/product-oxford.jpg" alt=""></div><div class="theme-info"><strong>Smart Office</strong><span>14 SẢN PHẨM</span></div></article><article class="theme-card"><div class="theme-image"><img src="../public/images/menstyle/product-bomber.jpg" alt=""></div><div class="theme-info"><strong>Street Layering</strong><span>12 SẢN PHẨM</span></div></article></div></section>
-<section class="section"><div class="product-heading"><h2>Gợi ý phối đồ trong bộ sưu tập</h2><a href="#">Xem tất cả →</a></div><div class="product-grid"><article class="product-card"><div class="product-image"><img src="../public/images/menstyle/category-minimal.jpg" alt=""></div><div class="product-info"><div><strong>Áo thun logo minimal</strong><span class="price-current">249.000đ</span></div><button class="add-cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div></article><article class="product-card"><div class="product-image"><img src="../public/images/menstyle/product-oxford.jpg" alt=""></div><div class="product-info"><div><strong>Áo sơ mi oxford</strong><span class="price-current">399.000đ</span></div><button class="add-cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div></article><article class="product-card"><span class="discount">-15%</span><div class="product-image"><img src="../public/images/menstyle/product-bomber.jpg" alt=""></div><div class="product-info"><div><strong>Áo khoác bomber</strong><span class="price-current">699.000đ</span><span class="price-old">799.000đ</span></div><button class="add-cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div></article><article class="product-card"><div class="product-image"><img src="../public/images/menstyle/product-khaki.jpg" alt=""></div><div class="product-info"><div><strong>Quần kaki slimfit</strong><span class="price-current">459.000đ</span></div><button class="add-cart"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div></article></div></section></div></main>
-<footer class="footer"><div class="container footer-inner"><div><div class="logo">MENSTYLE<sup>®</sup></div><p>Thương hiệu thời trang nam với phong cách tối giản, hiện đại<br>và chất lượng.</p></div><div><h3>Về chúng tôi</h3><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a href="#">Cửa hàng</a></div><div><h3>Chính sách</h3><a href="#">Chính sách mua hàng</a><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a></div><div><h3>Đăng ký nhận tin</h3><p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p><form class="subscribe" onsubmit="event.preventDefault();"><input type="email" placeholder="Nhập email của bạn"><button type="submit">→</button></form></div></div></footer>
-    <script src="ux.js"></script>`n</body></html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Bộ sưu tập</title>
+        <style>
+            :root {
+                --ink: #20232a;
+                --muted: #687180;
+                --line: #e1e4e7;
+                --red: #ef3f46;
+                --navy: #172235;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                color: var(--ink);
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button {
+                font: inherit;
+            }
+            .container {
+                width: min(1280px, calc(100% - 48px));
+                margin-inline: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+                background: #fff;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+                position: relative;
+                top: -0.8em;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                position: relative;
+            }
+            .nav a.active::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 12px;
+                height: 2px;
+                background: #20242a;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 18px;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                padding: 0;
+                background: transparent;
+                cursor: pointer;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
+            main {
+                flex: 1;
+            }
+            .breadcrumb {
+                height: 38px;
+                display: flex;
+                align-items: center;
+                border-bottom: 1px solid #edf0f2;
+                color: #687180;
+                font-size: 10px;
+            }
+            .collection-heading {
+                padding: 16px 0;
+            }
+            .collection-heading h1 {
+                margin: 0 0 6px;
+                font-size: 22px;
+                letter-spacing: -0.5px;
+            }
+            .collection-heading p {
+                margin: 0;
+                color: #687180;
+                font-size: 11px;
+            }
+            .collection-hero {
+                height: 250px;
+                position: relative;
+                overflow: hidden;
+                border-radius: 6px;
+                background: #dfe5ea;
+            }
+            .hero-slide {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                grid-template-columns: 48% 52%;
+                opacity: 0;
+                transform: translateX(16px);
+                pointer-events: none;
+                transition:
+                    opacity 0.35s ease,
+                    transform 0.35s ease;
+            }
+            .hero-slide.active {
+                opacity: 1;
+                transform: translateX(0);
+                pointer-events: auto;
+            }
+            .hero-copy {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 32px;
+                color: #fff;
+                background: linear-gradient(120deg, #1f2a3a 0%, #667182 100%);
+            }
+            .hero-copy span {
+                margin-bottom: 10px;
+                font-size: 9px;
+                font-weight: 800;
+            }
+            .hero-copy h2 {
+                margin: 0 0 8px;
+                font-size: 28px;
+                letter-spacing: -0.8px;
+            }
+            .hero-copy p {
+                max-width: 360px;
+                margin: 0 0 16px;
+                font-size: 11px;
+                line-height: 1.5;
+            }
+            .hero-copy a {
+                height: 34px;
+                display: inline-flex;
+                align-items: center;
+                border-radius: 3px;
+                padding: 0 13px;
+                color: #20242a;
+                background: #fff;
+                font-size: 10px;
+                font-weight: 800;
+            }
+            .hero-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 18%;
+            }
+            .hero-arrow {
+                position: absolute;
+                z-index: 5;
+                top: 50%;
+                width: 32px;
+                height: 32px;
+                display: grid;
+                place-items: center;
+                transform: translateY(-50%);
+                border: 0;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 3px 12px rgba(20, 24, 32, 0.12);
+                cursor: pointer;
+            }
+            .hero-arrow svg {
+                width: 15px;
+                height: 15px;
+                fill: none;
+                stroke: #20242a;
+                stroke-width: 2;
+            }
+            .hero-prev {
+                left: 10px;
+            }
+            .hero-next {
+                right: 10px;
+            }
+            .hero-dots {
+                position: absolute;
+                z-index: 5;
+                left: 50%;
+                bottom: 10px;
+                display: flex;
+                gap: 5px;
+                transform: translateX(-50%);
+            }
+            .hero-dots button {
+                width: 6px;
+                height: 6px;
+                border: 0;
+                border-radius: 50%;
+                padding: 0;
+                background: rgba(255, 255, 255, 0.55);
+                cursor: pointer;
+            }
+            .hero-dots button.active {
+                width: 18px;
+                border-radius: 6px;
+                background: #fff;
+            }
+            .collection-section {
+                padding: 16px 0 30px;
+            }
+            .collection-toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            .collection-toolbar h2 {
+                margin: 0;
+                font-size: 16px;
+            }
+            .collection-tabs {
+                display: flex;
+                gap: 6px;
+            }
+            .collection-tabs button {
+                height: 30px;
+                border: 1px solid transparent;
+                border-radius: 4px;
+                padding: 0 10px;
+                color: #687180;
+                background: #fff;
+                font-size: 10px;
+                cursor: pointer;
+            }
+            .collection-tabs button.active {
+                color: #20242a;
+                border-color: #e1e4e7;
+                background: #fff;
+            }
+            .collection-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+            .collection-card {
+                position: relative;
+                height: 210px;
+                display: block;
+                overflow: hidden;
+                border-radius: 5px;
+                background: #e8eaec;
+            }
+            .collection-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center 18%;
+                transition: transform 0.35s ease;
+            }
+            .collection-card:hover img {
+                transform: scale(1.025);
+            }
+            .collection-card::after {
+                content: '';
+                position: absolute;
+                inset: 45% 0 0;
+                background: linear-gradient(
+                    transparent,
+                    rgba(12, 18, 28, 0.78)
+                );
+            }
+            .collection-card-info {
+                position: absolute;
+                z-index: 2;
+                left: 14px;
+                right: 52px;
+                bottom: 12px;
+                color: #fff;
+            }
+            .collection-card-info strong {
+                display: block;
+                margin-bottom: 4px;
+                font-size: 13px;
+            }
+            .collection-card-info span {
+                font-size: 9px;
+            }
+            .collection-card-arrow {
+                position: absolute;
+                z-index: 3;
+                right: 12px;
+                bottom: 12px;
+                width: 30px;
+                height: 30px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                border-radius: 50%;
+                background: #fff;
+            }
+            .collection-card-arrow svg {
+                width: 13px;
+                height: 13px;
+                fill: none;
+                stroke: #20242a;
+                stroke-width: 2;
+            }
+            .footer {
+                margin-top: auto;
+                min-height: 150px;
+                color: #fff;
+                background: var(--navy);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0 18px;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            .footer .logo {
+                margin-bottom: 8px;
+                color: #fff;
+                font-size: 16px;
+            }
+            .subscribe {
+                display: grid;
+                grid-template-columns: 1fr 38px;
+                margin-top: 8px;
+            }
+            .subscribe input {
+                min-width: 0;
+                height: 36px;
+                border: 0;
+                border-radius: 3px 0 0 3px;
+                padding-inline: 12px;
+            }
+            .subscribe button {
+                border: 0;
+                border-radius: 0 3px 3px 0;
+                background: #fff;
+            }
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 150px 1fr 130px;
+                }
+                .collection-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar {
+                    height: 58px;
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .collection-heading {
+                    padding: 14px 0;
+                }
+                .collection-heading h1 {
+                    font-size: 20px;
+                }
+                .collection-hero {
+                    height: 220px;
+                }
+                .hero-slide {
+                    grid-template-columns: 1fr;
+                }
+                .hero-copy {
+                    width: 70%;
+                    min-height: 100%;
+                    padding: 24px 32px;
+                }
+                .hero-copy h2 {
+                    font-size: 24px;
+                }
+                .hero-copy p {
+                    max-width: 250px;
+                }
+                .hero-image {
+                    position: absolute;
+                    right: 0;
+                    width: 55%;
+                    opacity: 0.72;
+                }
+                .hero-prev {
+                    left: 7px;
+                }
+                .hero-next {
+                    right: 7px;
+                }
+                .collection-toolbar {
+                    align-items: flex-start;
+                    gap: 8px;
+                }
+                .collection-tabs {
+                    max-width: 240px;
+                    overflow-x: auto;
+                }
+                .collection-tabs button {
+                    flex: 0 0 auto;
+                }
+                .collection-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 10px;
+                }
+                .collection-card {
+                    height: 170px;
+                }
+                .collection-card-info {
+                    left: 10px;
+                    right: 42px;
+                }
+                .collection-card-info strong {
+                    font-size: 11px;
+                }
+                .collection-card-arrow {
+                    right: 8px;
+                    bottom: 10px;
+                    width: 26px;
+                    height: 26px;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav" aria-label="Điều hướng chính">
+                    <a href="index.html">Trang chủ</a
+                    ><a href="products.html">Sản phẩm</a
+                    ><a class="active" href="collection.html">Bộ sưu tập</a
+                    ><a href="promotions.html">Khuyến mãi</a
+                    ><a href="about.html">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tìm kiếm"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tài khoản"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Giỏ hàng"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div class="breadcrumb">Trang chủ / Bộ sưu tập</div>
+                <section class="collection-heading">
+                    <h1>Khám phá bộ sưu tập</h1>
+                    <p>
+                        Những bộ sưu tập được tuyển chọn theo từng phong cách
+                        theo xu hướng thời trang nam hiện đại.
+                    </p>
+                </section>
+                <section
+                    class="collection-hero"
+                    aria-label="Bộ sưu tập nổi bật"
+                >
+                    <article class="hero-slide active" data-slide="urban">
+                        <div class="hero-copy">
+                            <span>BỘ SƯU TẬP MỚI</span>
+                            <h2>Urban Minimalist</h2>
+                            <p>
+                                Phong cách tối giản, hiện đại cho nam giới trong
+                                mọi hoàn cảnh.
+                            </p>
+                            <a
+                                href="collection-topic.html?theme=urban-minimalist"
+                                >Xem bộ sưu tập →</a
+                            >
+                        </div>
+                        <img
+                            class="hero-image"
+                            src="../public/images/menstyle/hero-banner.jpg"
+                            alt="Urban Minimalist"
+                        />
+                    </article>
+                    <article class="hero-slide" data-slide="office">
+                        <div class="hero-copy">
+                            <span>SMART OFFICE</span>
+                            <h2>Office Essential</h2>
+                            <p>
+                                Sơ mi và quần dài lịch sự, thoải mái cho môi
+                                trường công sở.
+                            </p>
+                            <a href="collection-topic.html?theme=smart-office"
+                                >Xem bộ sưu tập →</a
+                            >
+                        </div>
+                        <img
+                            class="hero-image"
+                            src="../public/images/menstyle/product-oxford.jpg"
+                            alt="Smart Office"
+                        />
+                    </article>
+                    <article class="hero-slide" data-slide="street">
+                        <div class="hero-copy">
+                            <span>STREET STYLE</span>
+                            <h2>Street Layering</h2>
+                            <p>
+                                Lớp áo hiện đại, phối đồ năng động và cá tính
+                                cho cuối tuần.
+                            </p>
+                            <a
+                                href="collection-topic.html?theme=street-layering"
+                                >Xem bộ sưu tập →</a
+                            >
+                        </div>
+                        <img
+                            class="hero-image"
+                            src="../public/images/menstyle/product-bomber.jpg"
+                            alt="Street Layering"
+                        />
+                    </article>
+                    <button
+                        class="hero-arrow hero-prev"
+                        type="button"
+                        aria-label="Bộ sưu tập trước"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="hero-arrow hero-next"
+                        type="button"
+                        aria-label="Bộ sưu tập tiếp theo"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                    </button>
+                    <div class="hero-dots" aria-label="Chọn bộ sưu tập">
+                        <button
+                            class="active"
+                            type="button"
+                            data-index="0"
+                            aria-label="Urban Minimalist"
+                        ></button
+                        ><button
+                            type="button"
+                            data-index="1"
+                            aria-label="Office Essential"
+                        ></button
+                        ><button
+                            type="button"
+                            data-index="2"
+                            aria-label="Street Layering"
+                        ></button>
+                    </div>
+                </section>
+                <section class="collection-section">
+                    <div class="collection-toolbar">
+                        <h2>Danh sách bộ sưu tập</h2>
+                        <div class="collection-tabs" aria-label="Bộ lọc chủ đề">
+                            <button
+                                class="active"
+                                type="button"
+                                data-filter="all"
+                            >
+                                Tất cả
+                            </button>
+                            <button type="button" data-filter="hot">
+                                Nổi bật
+                            </button>
+                            <button type="button" data-filter="new">
+                                Bộ mới
+                            </button>
+                            <button type="button" data-filter="season">
+                                Theo mùa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="collection-grid">
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=urban-minimalist"
+                            data-category="hot new"
+                        >
+                            <img
+                                src="../public/images/menstyle/category-minimal.jpg"
+                                alt="Urban Minimalist"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Urban Minimalist</strong
+                                ><span>Tối giản, hiện đại</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=smart-office"
+                            data-category="hot season"
+                        >
+                            <img
+                                src="../public/images/menstyle/product-oxford.jpg"
+                                alt="Smart Office"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Smart Office</strong
+                                ><span>Lịch sự, chuyên nghiệp</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=street-layering"
+                            data-category="new"
+                        >
+                            <img
+                                src="../public/images/menstyle/product-bomber.jpg"
+                                alt="Street Layering"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Street Layering</strong
+                                ><span>Trẻ trung, cá tính</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=basic-essentials"
+                            data-category="hot season"
+                        >
+                            <img
+                                src="../public/images/menstyle/category-minimal.jpg"
+                                alt="Winter Collection"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Winter Collection</strong
+                                ><span>Ấm áp, phong cách</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=street-layering"
+                            data-category="new season"
+                        >
+                            <img
+                                src="../public/images/menstyle/product-bomber.jpg"
+                                alt="Active Sport"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Active Sport</strong
+                                ><span>Thoải mái, linh hoạt</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                        <a
+                            class="collection-card"
+                            href="collection-topic.html?theme=basic-essentials"
+                            data-category="new"
+                        >
+                            <img
+                                src="../public/images/menstyle/category-shorts.jpg"
+                                alt="Summer Time"
+                            />
+                            <div class="collection-card-info">
+                                <strong>Summer Time</strong
+                                ><span>Thoáng mát, bay bổng</span>
+                            </div>
+                            <span class="collection-card-arrow"
+                                ><svg viewBox="0 0 24 24">
+                                    <path d="m9 18 6-6-6-6"></path></svg
+                            ></span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-inner container">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>
+                        Thương hiệu thời trang nam với phong cách tối giản, hiện
+                        đại<br />và chất lượng.
+                    </p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="about.html">Giới thiệu</a
+                    ><a href="about.html">Liên hệ</a
+                    ><a href="about.html#stores">Cửa hàng</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="policy.html#purchase">Chính sách mua hàng</a
+                    ><a href="policy.html#returns">Chính sách đổi trả</a
+                    ><a href="policy.html#privacy">Bảo mật</a>
+                </div>
+                <div>
+                    <h3>Đăng ký nhận tin</h3>
+                    <p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p>
+                    <form class="subscribe" onsubmit="event.preventDefault()">
+                        <input
+                            type="email"
+                            placeholder="Nhập email của bạn"
+                        /><button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>
+        <script>
+            const slides = [...document.querySelectorAll('.hero-slide')];
+            const dots = [...document.querySelectorAll('.hero-dots button')];
+            let slideIndex = 0;
+            function showSlide(index) {
+                slideIndex = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) =>
+                    slide.classList.toggle('active', i === slideIndex),
+                );
+                dots.forEach((dot, i) =>
+                    dot.classList.toggle('active', i === slideIndex),
+                );
+            }
+            document
+                .querySelector('.hero-prev')
+                .addEventListener('click', () => showSlide(slideIndex - 1));
+            document
+                .querySelector('.hero-next')
+                .addEventListener('click', () => showSlide(slideIndex + 1));
+            dots.forEach((dot) =>
+                dot.addEventListener('click', () =>
+                    showSlide(Number(dot.dataset.index)),
+                ),
+            );
+
+            document
+                .querySelectorAll('.collection-tabs button')
+                .forEach((button) => {
+                    button.addEventListener('click', () => {
+                        document
+                            .querySelectorAll('.collection-tabs button')
+                            .forEach((item) => item.classList.remove('active'));
+                        button.classList.add('active');
+                        const filter = button.dataset.filter;
+                        document
+                            .querySelectorAll('.collection-card')
+                            .forEach((card) => {
+                                card.style.display =
+                                    filter === 'all' ||
+                                    card.dataset.category
+                                        .split(' ')
+                                        .includes(filter)
+                                        ? ''
+                                        : 'none';
+                            });
+                    });
+                });
+        </script>
+    </body>
+</html>

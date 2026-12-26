@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>MENSTYLE - Yêu cầu trả hàng</title>
+        <link rel="stylesheet" href="ux.css" />
+        <style>
+            body {
+                margin: 0;
+                color: #20232a;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .container {
+                width: min(760px, calc(100% - 32px));
+                margin: auto;
+            }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                text-decoration: none;
+                color: inherit;
+            }
+            .return-card {
+                border: 1px solid #e1e4e7;
+                border-radius: 6px;
+                margin: 24px 0;
+                padding: 18px;
+            }
+            .return-card h1 {
+                margin: 0 0 6px;
+            }
+            .muted {
+                color: #687180;
+            }
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin-top: 16px;
+            }
+            .field.full {
+                grid-column: 1/-1;
+            }
+            .field label {
+                display: block;
+                margin-bottom: 6px;
+                font-size: 12px;
+            }
+            .field input,
+            .field select,
+            .field textarea {
+                width: 100%;
+                height: 40px;
+                border: 1px solid #dfe3e7;
+                border-radius: 4px;
+                padding: 0 10px;
+            }
+            .field textarea {
+                height: 100px;
+                padding: 10px;
+            }
+            .product-check {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border: 1px solid #edf0f2;
+                border-radius: 5px;
+                padding: 10px;
+            }
+            .upload {
+                height: 90px;
+                display: grid;
+                place-items: center;
+                border: 1px dashed #cfd4da;
+                border-radius: 5px;
+                color: #687180;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+                margin-top: 14px;
+            }
+            .button {
+                height: 38px;
+                border: 1px solid #dfe3e7;
+                border-radius: 4px;
+                padding: 0 14px;
+                background: #fff;
+            }
+            .button.primary {
+                border: 0;
+                background: #20232a;
+                color: #fff;
+            }
+            @media (max-width: 640px) {
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+                .field.full {
+                    grid-column: auto;
+                }
+                .actions {
+                    flex-direction: column;
+                }
+                .button {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE®</a>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <form
+                    class="return-card"
+                    onsubmit="
+                        event.preventDefault();
+                        alert('Đã gửi yêu cầu trả hàng demo');
+                    "
+                >
+                    <h1>Yêu cầu trả hàng / hoàn tiền</h1>
+                    <p class="muted">
+                        Đơn hàng #MS2405009 · Vui lòng cung cấp lý do và hình
+                        ảnh bằng chứng.
+                    </p>
+                    <div class="product-check">
+                        <input type="checkbox" checked /><span
+                            ><strong>Áo thun thể thao</strong><br /><small
+                                class="muted"
+                                >Đen · L · SL: 1</small
+                            ></span
+                        >
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Lý do</label
+                            ><select>
+                                <option>Sai size</option>
+                                <option>Sản phẩm lỗi</option>
+                                <option>Sai mẫu / màu</option>
+                                <option>Đổi ý</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Phương thức hoàn tiền</label
+                            ><select>
+                                <option>Hoàn về ví</option>
+                                <option>Hoàn ngân hàng</option>
+                                <option>Đổi sản phẩm</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label>Mô tả chi tiết</label
+                            ><textarea
+                                placeholder="Mô tả tình trạng sản phẩm và yêu cầu của bạn"
+                            ></textarea>
+                        </div>
+                        <div class="field full">
+                            <label>Hình ảnh bằng chứng</label>
+                            <div class="upload">
+                                Chọn hoặc kéo thả tối đa 5 ảnh
+                            </div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <a class="button" href="order-tracking.html">Hủy</a
+                        ><button class="button primary" type="submit">
+                            Gửi yêu cầu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+        <script src="ux.js"></script>
+    </body>
+</html>

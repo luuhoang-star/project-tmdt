@@ -1,181 +1,976 @@
 <!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MENSTYLE - Sản phẩm</title>
-    <style>
-        :root { --ink:#1d2025; --muted:#68707a; --line:#e7e8ea; --red:#ef3f46; }
-        * { box-sizing:border-box; }
-        body { margin:0; color:var(--ink); background:#fff; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
-        a { color:inherit; text-decoration:none; }
-        button,input { font:inherit; }
-        .container { width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MENSTYLE - Sản phẩm</title>
+        <style>
+            :root {
+                --ink: #1d2025;
+                --muted: #68707a;
+                --line: #e7e8ea;
+                --red: #ef3f46;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                color: var(--ink);
+                background: #fff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 14px;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button,
+            input {
+                font: inherit;
+            }
+            .container {
+                width: min(1280px, calc(100% - 48px));
+                margin-inline: auto;
+            }
 
-        .topbar { height:58px; border-bottom:1px solid #eee; background:#fff; }
-        .topbar-inner { height:100%; display:grid; grid-template-columns:220px 1fr 220px; align-items:center; }
-        .logo { font-size:20px; font-weight:900; letter-spacing:-1.5px; }
-        .logo sup { font-size:7px; position:relative; top:-.8em; }
-        .nav { height:100%; display:flex; justify-content:center; align-items:center; gap:24px; font-size:13px; }
-        .nav a { height:100%; display:flex; align-items:center; position:relative; }
-        .nav a.active::after { content:""; position:absolute; left:0; right:0; bottom:12px; height:2px; background:#22262a; }
-        .actions { display:flex; justify-content:flex-end; align-items:center; gap:18px; }
-        .icon-button { width:22px; height:24px; display:grid; place-items:center; border:0; padding:0; background:transparent; cursor:pointer; position:relative; }
-        .icon-button svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; }
-        .cart-count { position:absolute; right:-7px; top:-5px; width:17px; height:17px; display:grid; place-items:center; border:2px solid #fff; border-radius:50%; color:#fff; background:var(--red); font-size:8px; font-weight:800; }
+            .topbar {
+                height: 58px;
+                border-bottom: 1px solid #eee;
+                background: #fff;
+            }
+            .topbar-inner {
+                height: 100%;
+                display: grid;
+                grid-template-columns: 220px 1fr 220px;
+                align-items: center;
+            }
+            .logo {
+                font-size: 20px;
+                font-weight: 900;
+                letter-spacing: -1.5px;
+            }
+            .logo sup {
+                font-size: 7px;
+                position: relative;
+                top: -0.8em;
+            }
+            .nav {
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+                font-size: 13px;
+            }
+            .nav a {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                position: relative;
+            }
+            .nav a.active::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 12px;
+                height: 2px;
+                background: #22262a;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 18px;
+            }
+            .icon-button {
+                width: 22px;
+                height: 24px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                padding: 0;
+                background: transparent;
+                cursor: pointer;
+                position: relative;
+            }
+            .icon-button svg {
+                width: 17px;
+                height: 17px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .cart-count {
+                position: absolute;
+                right: -7px;
+                top: -5px;
+                width: 17px;
+                height: 17px;
+                display: grid;
+                place-items: center;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                color: #fff;
+                background: var(--red);
+                font-size: 8px;
+                font-weight: 800;
+            }
 
-        .breadcrumb { height:38px; border-bottom:1px solid #ececec; }
-        .breadcrumb .container { height:100%; display:flex; align-items:center; gap:4px; color:#677184; font-size:11px; }
-        .breadcrumb span:last-child { color:#20242a; font-weight:800; }
+            .breadcrumb {
+                height: 38px;
+                border-bottom: 1px solid #ececec;
+            }
+            .breadcrumb .container {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                color: #677184;
+                font-size: 11px;
+            }
+            .breadcrumb span:last-child {
+                color: #20242a;
+                font-weight: 800;
+            }
 
-        .catalog { min-height:530px; display:grid; grid-template-columns:240px 1fr; gap:18px; padding-top:18px; padding-bottom:28px; }
-        .filters { height:fit-content; border:1px solid #e4e5e7; border-radius:4px; overflow:hidden; }
-        .filter-title { height:50px; display:flex; align-items:center; margin:0; padding:0 14px; border-bottom:1px solid #ededed; font-size:17px; }
-        .filter-section { padding:14px; border-bottom:1px solid #ededed; }
-        .filter-section:last-child { border-bottom:0; }
-        .filter-section h3 { margin:0 0 10px; font-size:12px; }
-        .checkbox-list { display:grid; gap:8px; }
-        .check-row { display:flex; align-items:center; gap:7px; color:#626b78; font-size:12px; }
-        .check-row input { width:13px; height:13px; margin:0; accent-color:#20242a; }
-        .check-row strong { color:#20242a; }
-        .price-values { display:flex; justify-content:space-between; margin-bottom:8px; color:#7a818a; font-size:11px; }
-        .range-track { height:5px; position:relative; margin:8px 5px; border-radius:10px; background:#dedede; }
-        .range-track::before { content:""; position:absolute; left:20%; right:0; height:100%; border-radius:10px; background:#20242a; }
-        .range-track::after { content:""; position:absolute; left:20%; top:50%; width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid #fff; border-radius:50%; background:#20242a; }
-        .size-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
-        .size-grid button { height:26px; border:1px solid #e5e6e8; border-radius:3px; background:#fff; font-size:11px; cursor:pointer; }
-        .size-grid button.active { color:#fff; border-color:#20242a; background:#20242a; }
+            .catalog {
+                min-height: 530px;
+                display: grid;
+                grid-template-columns: 240px 1fr;
+                gap: 18px;
+                padding-top: 18px;
+                padding-bottom: 28px;
+            }
+            .filters {
+                height: fit-content;
+                border: 1px solid #e4e5e7;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            .filter-backdrop {
+                display: none;
+            }
+            .filter-title {
+                height: 50px;
+                display: flex;
+                align-items: center;
+                margin: 0;
+                padding: 0 14px;
+                border-bottom: 1px solid #ededed;
+                font-size: 17px;
+            }
+            .filter-section {
+                padding: 14px;
+                border-bottom: 1px solid #ededed;
+            }
+            .filter-section:last-child {
+                border-bottom: 0;
+            }
+            .filter-section h3 {
+                margin: 0 0 10px;
+                font-size: 12px;
+            }
+            .checkbox-list {
+                display: grid;
+                gap: 8px;
+            }
+            .check-row {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                color: #626b78;
+                font-size: 12px;
+            }
+            .check-row input {
+                width: 13px;
+                height: 13px;
+                margin: 0;
+                accent-color: #20242a;
+            }
+            .check-row strong {
+                color: #20242a;
+            }
+            .price-values {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 8px;
+                color: #7a818a;
+                font-size: 11px;
+            }
+            .range-track {
+                height: 5px;
+                position: relative;
+                margin: 8px 5px;
+                border-radius: 10px;
+                background: #dedede;
+            }
+            .range-track::before {
+                content: '';
+                position: absolute;
+                left: 20%;
+                right: 0;
+                height: 100%;
+                border-radius: 10px;
+                background: #20242a;
+            }
+            .range-track::after {
+                content: '';
+                position: absolute;
+                left: 20%;
+                top: 50%;
+                width: 13px;
+                height: 13px;
+                transform: translate(-50%, -50%);
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: #20242a;
+            }
+            .size-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 7px;
+            }
+            .size-grid button {
+                height: 26px;
+                border: 1px solid #e5e6e8;
+                border-radius: 3px;
+                background: #fff;
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .size-grid button.active {
+                color: #fff;
+                border-color: #20242a;
+                background: #20242a;
+            }
+            .color-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .color-option {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                border: 0;
+                background: #fff;
+                color: #626b78;
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .color-option {
+                position: relative;
+            }
+            .color-option input {
+                position: absolute;
+                width: 18px;
+                height: 18px;
+                left: 0;
+                margin: 0;
+                opacity: 0;
+                cursor: pointer;
+                z-index: 2;
+            }
+            .color-swatch {
+                width: 18px;
+                height: 18px;
+                display: inline-block;
+                border: 1px solid #cfd4da;
+                border-radius: 50%;
+                background: var(--swatch);
+                pointer-events: none;
+            }
+            .color-option input:checked + .color-swatch {
+                box-shadow:
+                    0 0 0 2px #fff,
+                    0 0 0 3px #20242a;
+            }
+            .filter-reset {
+                width: calc(100% - 28px);
+                height: 34px;
+                margin: 0 14px 14px;
+                border: 1px solid #dfe3e7;
+                border-radius: 4px;
+                background: #fff;
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .catalog-result-count {
+                color: #687180;
+                font-size: 10px;
+            }
 
-        .catalog-main { min-width:0; }
-        .catalog-heading { height:54px; display:flex; justify-content:space-between; align-items:flex-start; padding-top:12px; }
-        .catalog-heading h1 { margin:0; font-size:20px; letter-spacing:-.5px; }
-        .catalog-heading h1 span { color:#5d6674; font-size:11px; font-weight:400; }
-        .sort-button { height:30px; display:flex; align-items:center; border:1px solid #e7e8ea; border-radius:5px; padding:0 11px; background:#fff; font-size:11px; }
-        .product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-        .product-card { height:390px; display:grid; grid-template-rows:330px 60px; position:relative; border:1px solid #e1e3e5; border-radius:5px; overflow:hidden; }
-        .discount { position:absolute; z-index:2; left:8px; top:8px; height:22px; display:grid; place-items:center; padding-inline:7px; border-radius:20px; color:#fff; background:var(--red); font-size:10px; font-weight:800; }
-        .product-image { background:#e9eaec; overflow:hidden; }
-        .product-image img { width:100%; height:100%; display:block; object-fit:cover; }
-        .product-info { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; padding:8px 10px; }
-        .product-name { min-width:0; }
-        .product-name strong { display:block; overflow:hidden; margin-bottom:7px; font-size:12px; white-space:nowrap; text-overflow:ellipsis; }
-        .rating { display:block; margin-bottom:6px; color:#687180; font-size:10px; }
-        .price { display:flex; align-items:baseline; gap:6px; }
-        .price-current { color:#ef3038; font-size:12px; font-weight:800; }
-        .price-old { color:#989da4; font-size:9px; text-decoration:line-through; }
-        .add-cart { width:30px; height:30px; display:grid; place-items:center; flex:0 0 auto; border:0; border-radius:4px; color:#fff; background:#20242a; cursor:pointer; }
-        .add-cart svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; }
-        .pagination { height:58px; display:flex; align-items:flex-end; justify-content:center; gap:5px; }
-        .pagination button { width:28px; height:28px; border:1px solid #e7e8ea; border-radius:4px; background:#fff; font-size:11px; cursor:pointer; }
-        .pagination button.active { color:#fff; border-color:#20242a; background:#20242a; }
+            .catalog-main {
+                min-width: 0;
+            }
+            .catalog-heading {
+                height: 54px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding-top: 12px;
+            }
+            .catalog-heading h1 {
+                margin: 0;
+                font-size: 20px;
+                letter-spacing: -0.5px;
+            }
+            .catalog-heading h1 span {
+                color: #5d6674;
+                font-size: 11px;
+                font-weight: 400;
+            }
+            .catalog-tools {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .filter-toggle {
+                display: none;
+                height: 30px;
+                align-items: center;
+                gap: 7px;
+                border: 1px solid #e7e8ea;
+                border-radius: 5px;
+                padding: 0 11px;
+                background: #fff;
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .filter-toggle svg {
+                width: 14px;
+                height: 14px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .sort-button {
+                height: 30px;
+                display: flex;
+                align-items: center;
+                border: 1px solid #e7e8ea;
+                border-radius: 5px;
+                padding: 0 11px;
+                background: #fff;
+                font-size: 11px;
+            }
+            .product-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+            .product-card {
+                height: 340px;
+                display: grid;
+                grid-template-rows: 280px 60px;
+                position: relative;
+                border: 1px solid #e1e3e5;
+                border-radius: 5px;
+                overflow: hidden;
+            }
+            .discount {
+                position: absolute;
+                z-index: 2;
+                left: 8px;
+                top: 8px;
+                height: 22px;
+                display: grid;
+                place-items: center;
+                padding-inline: 7px;
+                border-radius: 20px;
+                color: #fff;
+                background: var(--red);
+                font-size: 10px;
+                font-weight: 800;
+            }
+            .product-image {
+                background: #e9eaec;
+                overflow: hidden;
+            }
+            .product-image img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+            .product-info {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 8px 10px;
+            }
+            .product-name {
+                min-width: 0;
+            }
+            .product-name strong {
+                display: block;
+                overflow: hidden;
+                margin-bottom: 7px;
+                font-size: 12px;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+            .rating {
+                display: block;
+                margin-bottom: 6px;
+                color: #687180;
+                font-size: 10px;
+            }
+            .price {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+            }
+            .price-current {
+                color: #ef3038;
+                font-size: 12px;
+                font-weight: 800;
+            }
+            .price-old {
+                color: #989da4;
+                font-size: 9px;
+                text-decoration: line-through;
+            }
+            .add-cart {
+                width: 30px;
+                height: 30px;
+                display: grid;
+                place-items: center;
+                flex: 0 0 auto;
+                border: 0;
+                border-radius: 4px;
+                color: #fff;
+                background: #20242a;
+                cursor: pointer;
+            }
+            .add-cart svg {
+                width: 15px;
+                height: 15px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+            }
+            .pagination {
+                height: 58px;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                gap: 5px;
+            }
+            .pagination button {
+                width: 28px;
+                height: 28px;
+                border: 1px solid #e7e8ea;
+                border-radius: 4px;
+                background: #fff;
+                font-size: 11px;
+                cursor: pointer;
+            }
+            .pagination button.active {
+                color: #fff;
+                border-color: #20242a;
+                background: #20242a;
+            }
 
-        .footer { min-height:150px; color:#fff; background:#172235; }
-        .footer-inner { display:grid; grid-template-columns:2fr 1fr 1.1fr 1.45fr; gap:28px; padding:24px 0 18px; }
-        .footer h3 { margin:0 0 8px; font-size:12px; }
-        .footer p,.footer a { display:block; margin:0 0 5px; color:#d4dae3; font-size:10px; line-height:1.35; }
-        .footer .logo { margin-bottom:8px; color:#fff; font-size:16px; }
-        .subscribe { display:grid; grid-template-columns:1fr 38px; margin-top:8px; }
-        .subscribe input { min-width:0; height:36px; border:0; border-radius:3px 0 0 3px; padding-inline:12px; outline:none; }
-        .subscribe button { border:0; border-radius:0 3px 3px 0; background:#fff; cursor:pointer; }
+            .footer {
+                min-height: 150px;
+                color: #fff;
+                background: #172235;
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1.1fr 1.45fr;
+                gap: 28px;
+                padding: 24px 0 18px;
+            }
+            .footer h3 {
+                margin: 0 0 8px;
+                font-size: 12px;
+            }
+            .footer p,
+            .footer a {
+                display: block;
+                margin: 0 0 5px;
+                color: #d4dae3;
+                font-size: 10px;
+                line-height: 1.35;
+            }
+            .footer .logo {
+                margin-bottom: 8px;
+                color: #fff;
+                font-size: 16px;
+            }
+            .subscribe {
+                display: grid;
+                grid-template-columns: 1fr 38px;
+                margin-top: 8px;
+            }
+            .subscribe input {
+                min-width: 0;
+                height: 36px;
+                border: 0;
+                border-radius: 3px 0 0 3px;
+                padding-inline: 12px;
+                outline: none;
+            }
+            .subscribe button {
+                border: 0;
+                border-radius: 0 3px 3px 0;
+                background: #fff;
+                cursor: pointer;
+            }
 
-        @media (max-width:900px) {
-            .container { width:calc(100% - 32px); }
-            .topbar-inner { grid-template-columns:150px 1fr 130px; }
-            .nav { gap:14px; }
-            .catalog { grid-template-columns:220px 1fr; }
-            .product-grid { grid-template-columns:repeat(2,1fr); }
-            .footer-inner { grid-template-columns:1.5fr 1fr 1fr; }
-            .footer-inner > div:last-child { grid-column:1/-1; }
-        }
-        @media (max-width:640px) {
-            .container { width:calc(100% - 24px); }
-            .topbar-inner { grid-template-columns:120px 1fr; }
-            .nav { display:none; }
-            .catalog { grid-template-columns:1fr; }
-            .filters { display:none; }
-            .product-grid { grid-template-columns:repeat(2,1fr); }
-            .product-card { height:300px; grid-template-rows:240px 60px; }
-            .footer-inner { grid-template-columns:repeat(2,1fr); }
-            .footer-inner > div:first-child,.footer-inner > div:last-child { grid-column:1/-1; }
-        }
-    </style>
-    <link rel="stylesheet" href="ux.css">`n</head>
-<body>
-    <header class="topbar">
-        <div class="container topbar-inner">
-            <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
-            <nav class="nav" aria-label="Điều hướng chính">
-                <a href="index.html">Trang chủ</a>
-                <a class="active" href="#">Sản phẩm</a>
-                <a href="collection.html">Bộ sưu tập</a>
-                <a href="promotions.html">Khuyến mãi</a>
-                <a href="about.html">Về chúng tôi</a>
-            </nav>
-            <div class="actions">
-                <button class="icon-button" type="button" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></button>
-                <button class="icon-button" type="button" aria-label="Tài khoản"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path></svg></button>
-                <button class="icon-button" type="button" aria-label="Giỏ hàng"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg><span class="cart-count">2</span></button>
-            </div>
-        </div>
-    </header>
-
-    <div class="breadcrumb">
-        <div class="container"><a href="index.html">Trang chủ</a><span>›</span><a href="products.html">Sản phẩm</a><span>›</span><span>Áo thun</span></div>
-    </div>
-
-    <main class="container catalog">
-        <aside class="filters" aria-label="Bộ lọc sản phẩm">
-            <h2 class="filter-title">Bộ lọc</h2>
-            <div class="filter-section">
-                <h3>Danh mục</h3>
-                <div class="checkbox-list">
-                    <label class="check-row"><input type="checkbox" checked><strong>Áo thun (24)</strong></label>
-                    <label class="check-row"><input type="checkbox"><span>Áo sơ mi (16)</span></label>
-                    <label class="check-row"><input type="checkbox"><span>Áo khoác (12)</span></label>
-                    <label class="check-row"><input type="checkbox"><span>Quần dài (20)</span></label>
-                    <label class="check-row"><input type="checkbox"><span>Quần short (10)</span></label>
+            @media (max-width: 1200px) {
+                .product-grid {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            @media (max-width: 900px) {
+                .container {
+                    width: calc(100% - 32px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 150px 1fr 130px;
+                }
+                .nav {
+                    gap: 14px;
+                }
+                .catalog {
+                    grid-template-columns: 200px 1fr;
+                }
+                .product-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner {
+                    grid-template-columns: 1.5fr 1fr 1fr;
+                }
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+            @media (max-width: 640px) {
+                .container {
+                    width: calc(100% - 24px);
+                }
+                .topbar-inner {
+                    grid-template-columns: 120px 1fr;
+                }
+                .nav {
+                    display: none;
+                }
+                .catalog {
+                    grid-template-columns: 1fr;
+                }
+                .filters {
+                    display: block;
+                    position: fixed;
+                    z-index: 70;
+                    top: 0;
+                    bottom: 0;
+                    left: 0;
+                    width: min(320px, calc(100% - 48px));
+                    overflow-y: auto;
+                    border: 0;
+                    border-radius: 0;
+                    background: #fff;
+                    box-shadow: 12px 0 34px rgba(20, 24, 32, 0.18);
+                    transform: translateX(-105%);
+                    transition: transform 0.22s ease;
+                }
+                .filters.is-open {
+                    transform: translateX(0);
+                }
+                .filter-backdrop {
+                    position: fixed;
+                    z-index: 69;
+                    inset: 0;
+                    background: rgba(20, 24, 32, 0.32);
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: opacity 0.22s ease;
+                }
+                .filter-backdrop.is-open {
+                    display: block;
+                    opacity: 1;
+                    pointer-events: auto;
+                }
+                .filter-toggle {
+                    display: flex;
+                }
+                .catalog-heading {
+                    height: auto;
+                    min-height: 54px;
+                    align-items: center;
+                    gap: 8px;
+                }
+                .catalog-heading h1 {
+                    font-size: 18px;
+                }
+                .catalog-heading h1 span {
+                    display: block;
+                    margin-top: 4px;
+                }
+                .catalog-tools {
+                    flex: 0 0 auto;
+                }
+                .sort-button {
+                    max-width: 118px;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                }
+                .product-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .product-card {
+                    height: 260px;
+                    grid-template-rows: 200px 60px;
+                }
+                .footer-inner {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .footer-inner > div:first-child,
+                .footer-inner > div:last-child {
+                    grid-column: 1/-1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="ux.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner container">
+                <a class="logo" href="index.html">MENSTYLE<sup>®</sup></a>
+                <nav class="nav" aria-label="Điều hướng chính">
+                    <a href="index.html">Trang chủ</a>
+                    <a class="active" href="#">Sản phẩm</a>
+                    <a href="collection.html">Bộ sưu tập</a>
+                    <a href="promotions.html">Khuyến mãi</a>
+                    <a href="about.html">Về chúng tôi</a>
+                </nav>
+                <div class="actions">
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tìm kiếm"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Tài khoản"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="3.5"></circle>
+                            <path d="M5.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Giỏ hàng"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                            <circle cx="9" cy="18.5" r="1"></circle>
+                            <circle cx="17" cy="18.5" r="1"></circle></svg
+                        ><span class="cart-count">2</span>
+                    </button>
                 </div>
             </div>
-            <div class="filter-section">
-                <h3>Khoảng giá</h3>
-                <div class="price-values"><span>0đ</span><span>1.000.000đ</span></div>
-                <div class="range-track"></div>
-            </div>
-            <div class="filter-section">
-                <h3>Size</h3>
-                <div class="size-grid"><button type="button">S</button><button class="active" type="button">M</button><button type="button">L</button><button type="button">XL</button><button type="button">XXL</button></div>
-            </div>
-        </aside>
+        </header>
 
-        <section class="catalog-main">
-            <div class="catalog-heading"><h1>Áo thun nam <span>(24 sản phẩm)</span></h1><button class="sort-button" type="button">Sắp xếp: Bán chạy nhất</button></div>
-            <div class="product-grid">
-                <article class="product-card">
-                    <span class="discount">-20%</span>
-                    <div class="product-image"><img src="../public/images/menstyle/product-tshirt.jpg" alt="Áo thun basic cotton"></div>
-                    <div class="product-info"><div class="product-name"><strong>Áo thun basic cotton</strong><span class="rating">★ 4.8 (120)</span><div class="price"><span class="price-current">199.000đ</span><span class="price-old">249.000đ</span></div></div><button class="add-cart" type="button" aria-label="Thêm vào giỏ"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div>
-                </article>
-                <article class="product-card">
-                    <div class="product-image"><img src="../public/images/menstyle/category-minimal.jpg" alt="Áo thun logo minimal"></div>
-                    <div class="product-info"><div class="product-name"><strong>Áo thun logo minimal</strong><span class="rating">★ 4.7 (86)</span><div class="price"><span class="price-current">249.000đ</span></div></div><button class="add-cart" type="button" aria-label="Thêm vào giỏ"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div>
-                </article>
-                <article class="product-card">
-                    <span class="discount">-15%</span>
-                    <div class="product-image"><img src="../public/images/menstyle/product-oxford.jpg" alt="Áo sơ mi oxford"></div>
-                    <div class="product-info"><div class="product-name"><strong>Áo sơ mi oxford</strong><span class="rating">★ 4.9 (64)</span><div class="price"><span class="price-current">399.000đ</span></div></div><button class="add-cart" type="button" aria-label="Thêm vào giỏ"><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 9h9.8l2-6H7"></path><circle cx="9" cy="18.5" r="1"></circle><circle cx="17" cy="18.5" r="1"></circle></svg></button></div>
-                </article>
+        <div class="breadcrumb">
+            <div class="container">
+                <a href="index.html">Trang chủ</a><span>›</span
+                ><a href="products.html">Sản phẩm</a><span>›</span
+                ><span>Áo thun</span>
             </div>
-            <nav class="pagination" aria-label="Phân trang"><button class="active" type="button">1</button><button type="button">2</button><button type="button">3</button></nav>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-inner">
-            <div><div class="logo">MENSTYLE<sup>®</sup></div><p>Thương hiệu thời trang nam với phong cách tối giản, hiện đại<br>và chất lượng.</p></div>
-            <div><h3>Về chúng tôi</h3><a href="#">Giới thiệu</a><a href="#">Liên hệ</a><a href="#">Cửa hàng</a><a href="#">Liên hệ</a></div>
-            <div><h3>Chính sách</h3><a href="#">Chính sách mua hàng</a><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a></div>
-            <div><h3>Đăng ký nhận tin</h3><p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p><form class="subscribe" onsubmit="event.preventDefault();"><input type="email" placeholder="Nhập email của bạn" aria-label="Email"><button type="submit" aria-label="Đăng ký">→</button></form></div>
         </div>
-    </footer>
-    <script src="ux.js"></script>`n</body>
+
+        <div class="filter-backdrop" aria-hidden="true"></div>
+
+        <main class="catalog container">
+            <aside class="filters" aria-label="Bộ lọc sản phẩm">
+                <h2 class="filter-title">Bộ lọc</h2>
+                <div class="filter-section">
+                    <h3>Danh mục</h3>
+                    <div class="checkbox-list">
+                        <label class="check-row"
+                            ><input
+                                type="checkbox"
+                                value="Áo thun"
+                                checked
+                            /><strong>Áo thun (24)</strong></label
+                        >
+                        <label class="check-row"
+                            ><input type="checkbox" value="Áo sơ mi" /><span
+                                >Áo sơ mi (16)</span
+                            ></label
+                        >
+                        <label class="check-row"
+                            ><input type="checkbox" value="Áo khoác" /><span
+                                >Áo khoác (12)</span
+                            ></label
+                        >
+                        <label class="check-row"
+                            ><input type="checkbox" value="Quần dài" /><span
+                                >Quần dài (20)</span
+                            ></label
+                        >
+                        <label class="check-row"
+                            ><input type="checkbox" value="Quần short" /><span
+                                >Quần short (10)</span
+                            ></label
+                        >
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h3>Khoảng giá</h3>
+                    <div class="price-values">
+                        <span>0đ</span><span>1.000.000đ</span>
+                    </div>
+                    <input
+                        id="priceFilter"
+                        type="range"
+                        min="0"
+                        max="1000000"
+                        step="50000"
+                        value="1000000"
+                        style="width: 100%; accent-color: #20242a"
+                    />
+                </div>
+                <div class="filter-section">
+                    <h3>Size</h3>
+                    <div class="size-grid">
+                        <button type="button" data-size="S">S</button
+                        ><button class="active" type="button" data-size="M">
+                            M</button
+                        ><button type="button" data-size="L">L</button
+                        ><button type="button" data-size="XL">XL</button
+                        ><button type="button" data-size="XXL">XXL</button>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h3>Màu sắc</h3>
+                    <div class="color-grid">
+                        <label class="color-option"
+                            ><input type="checkbox" value="Đen" /><span
+                                class="color-swatch"
+                                style="--swatch: #20242a"
+                            ></span
+                            ><span>Đen</span></label
+                        >
+                        <label class="color-option"
+                            ><input type="checkbox" value="Trắng" /><span
+                                class="color-swatch"
+                                style="--swatch: #ffffff"
+                            ></span
+                            ><span>Trắng</span></label
+                        >
+                        <label class="color-option"
+                            ><input type="checkbox" value="Xám" /><span
+                                class="color-swatch"
+                                style="--swatch: #9299a2"
+                            ></span
+                            ><span>Xám</span></label
+                        >
+                        <label class="color-option"
+                            ><input type="checkbox" value="Xanh navy" /><span
+                                class="color-swatch"
+                                style="--swatch: #172235"
+                            ></span
+                            ><span>Xanh navy</span></label
+                        >
+                        <label class="color-option"
+                            ><input type="checkbox" value="Be" /><span
+                                class="color-swatch"
+                                style="--swatch: #d8c3a5"
+                            ></span
+                            ><span>Be</span></label
+                        >
+                    </div>
+                </div>
+                <button class="filter-reset" type="button">Xóa bộ lọc</button>
+            </aside>
+
+            <section class="catalog-main">
+                <div class="catalog-heading">
+                    <h1>
+                        Áo thun nam
+                        <span class="catalog-result-count">(24 sản phẩm)</span>
+                    </h1>
+                    <div class="catalog-tools">
+                        <button
+                            class="filter-toggle"
+                            type="button"
+                            aria-label="Mở bộ lọc"
+                            aria-expanded="false"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 6h16M7 12h10M10 18h4"></path>
+                            </svg>
+                            Bộ lọc
+                        </button>
+                        <button class="sort-button" type="button">
+                            Sắp xếp: Bán chạy nhất
+                        </button>
+                    </div>
+                </div>
+                <div class="product-grid">
+                    <article
+                        class="product-card"
+                        data-category="Áo thun"
+                        data-price="199000"
+                        data-sizes="S M L XL XXL"
+                        data-colors="Đen,Trắng,Xám"
+                    >
+                        <span class="discount">-20%</span>
+                        <div class="product-image">
+                            <img
+                                src="../public/images/menstyle/product-tshirt.jpg"
+                                alt="Áo thun basic cotton"
+                            />
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">
+                                <strong>Áo thun basic cotton</strong
+                                ><span class="rating">★ 4.8 (120)</span>
+                                <div class="price">
+                                    <span class="price-current">199.000đ</span
+                                    ><span class="price-old">249.000đ</span>
+                                </div>
+                            </div>
+                            <button
+                                class="add-cart"
+                                type="button"
+                                aria-label="Thêm vào giỏ"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                                    <circle cx="9" cy="18.5" r="1"></circle>
+                                    <circle cx="17" cy="18.5" r="1"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                    <article
+                        class="product-card"
+                        data-category="Áo thun"
+                        data-price="249000"
+                        data-sizes="M L XL XXL"
+                        data-colors="Xanh navy,Be,Đen"
+                    >
+                        <div class="product-image">
+                            <img
+                                src="../public/images/menstyle/category-minimal.jpg"
+                                alt="Áo thun logo minimal"
+                            />
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">
+                                <strong>Áo thun logo minimal</strong
+                                ><span class="rating">★ 4.7 (86)</span>
+                                <div class="price">
+                                    <span class="price-current">249.000đ</span>
+                                </div>
+                            </div>
+                            <button
+                                class="add-cart"
+                                type="button"
+                                aria-label="Thêm vào giỏ"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                                    <circle cx="9" cy="18.5" r="1"></circle>
+                                    <circle cx="17" cy="18.5" r="1"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                    <article
+                        class="product-card"
+                        data-category="Áo sơ mi"
+                        data-price="399000"
+                        data-sizes="S M L XL"
+                        data-colors="Trắng,Xanh navy,Xám"
+                    >
+                        <span class="discount">-15%</span>
+                        <div class="product-image">
+                            <img
+                                src="../public/images/menstyle/product-oxford.jpg"
+                                alt="Áo sơ mi oxford"
+                            />
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">
+                                <strong>Áo sơ mi oxford</strong
+                                ><span class="rating">★ 4.9 (64)</span>
+                                <div class="price">
+                                    <span class="price-current">399.000đ</span>
+                                </div>
+                            </div>
+                            <button
+                                class="add-cart"
+                                type="button"
+                                aria-label="Thêm vào giỏ"
+                            >
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5h2l2.2 9h9.8l2-6H7"></path>
+                                    <circle cx="9" cy="18.5" r="1"></circle>
+                                    <circle cx="17" cy="18.5" r="1"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+                <nav class="pagination" aria-label="Phân trang">
+                    <button class="active" type="button">1</button
+                    ><button type="button">2</button
+                    ><button type="button">3</button>
+                </nav>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-inner container">
+                <div>
+                    <div class="logo">MENSTYLE<sup>®</sup></div>
+                    <p>
+                        Thương hiệu thời trang nam với phong cách tối giản, hiện
+                        đại<br />và chất lượng.
+                    </p>
+                </div>
+                <div>
+                    <h3>Về chúng tôi</h3>
+                    <a href="#">Giới thiệu</a><a href="#">Liên hệ</a
+                    ><a href="#">Cửa hàng</a><a href="#">Liên hệ</a>
+                </div>
+                <div>
+                    <h3>Chính sách</h3>
+                    <a href="#">Chính sách mua hàng</a
+                    ><a href="#">Chính sách đổi trả</a><a href="#">Bảo mật</a>
+                </div>
+                <div>
+                    <h3>Đăng ký nhận tin</h3>
+                    <p>Nhận thông tin khuyến mãi và bộ sưu tập mới nhất.</p>
+                    <form class="subscribe" onsubmit="event.preventDefault()">
+                        <input
+                            type="email"
+                            placeholder="Nhập email của bạn"
+                            aria-label="Email"
+                        /><button type="submit" aria-label="Đăng ký">→</button>
+                    </form>
+                </div>
+            </div>
+        </footer>
+        <script src="ux.js"></script>
+    </body>
 </html>
